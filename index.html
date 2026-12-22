@@ -357,11 +357,11 @@
         <h2 data-t="offTitle">Check live status on the official site</h2>
         <p class="sub" data-t="offSub">The government's TNPDS site shows each shop as ONLINE (open, billing) or Offline (closed).</p>
         <ol class="steps">
-          <li data-t="offStep1">Open tnpds.gov.in and tap “பொது விநியோக திட்ட அறிக்கைகள்” (PDS Reports).</li>
+          <li data-t="offStep1">Tap the button below. It opens the official shop info page and copies your shop code.</li>
           <li><span data-t="offStep2">Choose your district and area:</span> <b id="offPlace">—</b></li>
           <li><span data-t="offStep3">Find your shop code</span> <b id="offCode">—</b>. <span data-t="offStep3b">Green ONLINE means it's open now.</span></li>
         </ol>
-        <a class="big" href="https://www.tnpds.gov.in/" target="_blank" rel="noopener">
+        <a class="big" id="offLink" href="https://www.tnpds.gov.in/pages/shopinfo" target="_blank" rel="noopener">
           <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7"/><path d="M10 14L21 3"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg>
           <span data-t="offBtn">Open official status page</span>
         </a>
@@ -476,7 +476,7 @@
         liveClosedLede: n => `Reported closed by ${n === 1 ? '1 person' : n + ' people'} at the shop.`,
         minsAgo: m => m < 1 ? 'just now' : `${m} min ago`,
         offTitle: 'Check live status on the official site', offSub: "The government's TNPDS site shows each shop as ONLINE (open, billing) or Offline (closed).",
-        offStep1: 'Open tnpds.gov.in and tap “பொது விநியோக திட்ட அறிக்கைகள்” (PDS Reports).', offStep2: 'Choose your district and area:',
+        offStep1: 'Tap the button below. It opens the official shop info page and copies your shop code.', offStep2: 'Choose your district and area:',
         offStep3: 'Find your shop code', offStep3b: "Green ONLINE means it's open now.", offBtn: 'Open official status page',
         smsStatus: 'SMS open?', smsStock: 'SMS stock', share: 'Share', change: 'Change shop', copied: 'Link copied',
         smsNote: 'SMS works only from the mobile number linked to your family card.', portal: 'Official TNPDS site ↗',
@@ -525,7 +525,7 @@
         liveClosedLede: n => `கடையில் உள்ள ${n} பேர் மூடியுள்ளது என்றனர்.`,
         minsAgo: m => m < 1 ? 'இப்போது' : `${m} நிமி முன்`,
         offTitle: 'அதிகாரப்பூர்வ தளத்தில் நேரடி நிலையைப் பாருங்கள்', offSub: 'அரசின் TNPDS தளம் ஒவ்வொரு கடையையும் ONLINE (திறந்துள்ளது) அல்லது Offline (மூடியுள்ளது) என்று காட்டும்.',
-        offStep1: 'tnpds.gov.in திறந்து “பொது விநியோக திட்ட அறிக்கைகள்” என்பதைத் தொடவும்.', offStep2: 'உங்கள் மாவட்டம், பகுதியைத் தேர்ந்தெடுக்கவும்:',
+        offStep1: 'கீழே உள்ள பொத்தானைத் தொடவும். அது அதிகாரப்பூர்வ கடை தகவல் பக்கத்தைத் திறந்து, உங்கள் கடை குறியீட்டை நகலெடுக்கும்.', offStep2: 'உங்கள் மாவட்டம், பகுதியைத் தேர்ந்தெடுக்கவும்:',
         offStep3: 'உங்கள் கடை குறியீட்டைத் தேடவும்', offStep3b: 'பச்சை ONLINE என்றால் இப்போது திறந்துள்ளது.', offBtn: 'அதிகாரப்பூர்வ நிலைப் பக்கத்தைத் திற',
         smsStatus: 'SMS நிலை', smsStock: 'SMS இருப்பு', share: 'பகிர்', change: 'கடை மாற்று', copied: 'இணைப்பு நகலெடுக்கப்பட்டது',
         smsNote: 'குடும்ப அட்டையுடன் இணைந்த மொபைல் எண்ணிலிருந்து மட்டுமே SMS வேலை செய்யும்.', portal: 'அதிகாரப்பூர்வ TNPDS தளம் ↗',
@@ -913,6 +913,7 @@
     // ---------- Events ----------
     $('nearBtn').addEventListener('click', locate);
     $('q').addEventListener('input', renderSuggest);
+    $('offLink').addEventListener('click', () => { if (current && navigator.clipboard) navigator.clipboard.writeText(current.id).catch(() => {}); });
     $('voteOpen').addEventListener('click', () => vote('open'));
     $('voteClosed').addEventListener('click', () => vote('closed'));
     $('q').addEventListener('keydown', e => {
