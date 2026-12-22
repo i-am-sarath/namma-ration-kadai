@@ -1,6 +1,6 @@
 // Namma Ration Kadai service worker: app shell cached, shop data always network-first.
 // data/index.json and each district file are kept once visited, so a saved shop opens offline.
-const CACHE = 'namma-ration-v5';
+const CACHE = 'namma-ration-v6';
 const SHELL = ['./', './index.html', './manifest.json', './data/index.json', './icons/icon.svg', './icons/icon-192.png'];
 
 self.addEventListener('install', e => {

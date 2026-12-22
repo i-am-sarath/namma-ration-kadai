@@ -132,7 +132,7 @@
       border-bottom: 9px solid #3d4650;
     }
     .shutter::after { content: ""; position: absolute; bottom: 9px; left: 50%; width: 56px; height: 7px; margin-left: -28px; background: #2d343b; border-radius: 4px; }
-    body.usual .store.go .shutter { transform: translateY(calc(-100% + 16px)); }
+    body.usual .store.go .shutter, body.open .store.go .shutter { transform: translateY(calc(-100% + 16px)); }
     .lock { background: rgba(20,16,12,.88); color: #fff; border-radius: 16px; padding: 14px 18px; text-align: center; max-width: 80%; }
     .lock svg { width: 28px; height: 28px; stroke: #ffb4ab; }
     .lock b { display: block; font: 800 1.05rem/1.2 var(--head); color: #ffb4ab; margin-top: 4px; }
@@ -145,7 +145,7 @@
       background: rgba(255,255,255,.08); border-bottom: 4px solid rgba(0,0,0,.25);
       opacity: 0; transform: translateY(10px);
     }
-    body.usual .store.go .sack { animation: up .5s ease-out forwards; animation-delay: calc(1s + var(--i) * 80ms); }
+    body.usual .store.go .sack, body.open .store.go .sack { animation: up .5s ease-out forwards; animation-delay: calc(1s + var(--i) * 80ms); }
     @keyframes up { to { opacity: 1; transform: none; } }
     .sack .e { font-size: 1.9rem; line-height: 1.1; display: block; }
     .sack .n { font-size: .72rem; font-weight: 700; display: block; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -159,6 +159,14 @@
     .sec p.sub { margin: 0 0 14px; color: var(--muted); font-size: .92rem; }
     .stockcard { padding: 18px; border-radius: 20px; background: var(--card); border: 1px solid var(--line); }
     .stockcard h2 { margin-bottom: 6px; }
+    body.open { --field: var(--green); }
+    .votes { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; margin-top: 12px; }
+    .vote { border: 0; border-radius: 16px; padding: 14px 10px; font: 800 1.02rem/1.1 var(--head); min-height: 56px; box-shadow: inset 0 -4px 0 rgba(0,0,0,.2); }
+    .vote.yes { background: var(--green); color: #fff; }
+    .vote.no { background: var(--red); color: #fff; }
+    .vote:disabled { opacity: .5; }
+    .tiny { font-size: .82rem; color: var(--muted); margin: 10px 0 0; min-height: 1em; }
+    .call { display: inline-block; margin-top: 6px; font-weight: 700; color: var(--green); }
     .steps { margin: 10px 0 0; padding-left: 20px; font-size: .9rem; line-height: 1.5; }
     .steps li { margin-bottom: 4px; }
     .stockcard .big { margin-top: 14px; text-decoration: none; }
@@ -316,7 +324,7 @@
                 <div class="lock">
                   <svg class="i" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
                   <b data-t="shutterClosed">Shutter down</b>
-                  <span data-t="shutterSub">Outside official shop hours</span>
+                  <span id="shutSub" data-t="shutterSub">Outside official shop hours</span>
                 </div>
               </div>
             </div>
@@ -333,6 +341,17 @@
         <div><b id="hoursTitle">—</b><span id="hoursLine">—</span><br><span data-t="hoursNote">Weekly offs and holidays aren't included.</span></div>
       </div>
       <p class="srcline" data-t="listNote">Shop list: Govt. of Tamil Nadu open data (2017). Some shops may have changed.</p>
+
+      <div class="sec stockcard" id="crowd">
+        <h2 data-t="crowdTitle">Are you at this shop?</h2>
+        <p class="sub" id="crowdLine" data-t="crowdNone">No reports in the last 2 hours. Tell others if it's open.</p>
+        <div class="votes">
+          <button id="voteOpen" class="vote yes" type="button"><span aria-hidden="true">✅</span> <span data-t="voteOpen">It's open</span></button>
+          <button id="voteClosed" class="vote no" type="button"><span aria-hidden="true">🔒</span> <span data-t="voteClosed">It's closed</span></button>
+        </div>
+        <p class="tiny" id="crowdMsg" role="status"></p>
+        <a class="call" href="tel:1967"><span data-t="call1967">Helpline: call 1967</span></a>
+      </div>
 
       <div class="sec stockcard">
         <h2 data-t="offTitle">Check live status on the official site</h2>
@@ -446,6 +465,16 @@
         shutterClosed: 'Shutter down', shutterSub: 'Outside official shop hours', askBoard: 'Stock not known. Ask by SMS.',
         stockTitle: "Stock details aren't published yet", stockSub: 'Send one SMS to ask what your shop has.', stockBtn: 'Check stock by SMS (PDS 101)',
         listNote: 'Shop list: Govt. of Tamil Nadu open data (2017). Some shops may have changed.', credit: 'Shop list:',
+        crowdTitle: 'Are you at this shop?', crowdNone: "No reports in the last 2 hours. Tell others if it's open.",
+        voteOpen: "It's open", voteClosed: "It's closed", call1967: 'Helpline: call 1967',
+        crowdSaid: (st, n, m) => `${st === 'open' ? 'Open' : 'Closed'}: ${n === 1 ? '1 person' : n + ' people'} said so · latest ${m}`,
+        crowdMixed: (o, c, m) => `${o} said open, ${c} said closed · latest ${m}`,
+        thanks: 'Thanks! Your report helps everyone nearby.', tooSoon: 'You reported this shop a few minutes ago.', voteFail: "Couldn't send. Check your connection.",
+        voteOutside: 'Reports open during shop hours.',
+        liveOpen: 'Open now', liveClosed: 'Closed now', shutReported: 'Reported closed by people at the shop',
+        liveOpenLede: n => `Reported by ${n === 1 ? '1 person' : n + ' people'} at the shop. Reports can be wrong.`,
+        liveClosedLede: n => `Reported closed by ${n === 1 ? '1 person' : n + ' people'} at the shop.`,
+        minsAgo: m => m < 1 ? 'just now' : `${m} min ago`,
         offTitle: 'Check live status on the official site', offSub: "The government's TNPDS site shows each shop as ONLINE (open, billing) or Offline (closed).",
         offStep1: 'Open tnpds.gov.in and tap “பொது விநியோக திட்ட அறிக்கைகள்” (PDS Reports).', offStep2: 'Choose your district and area:',
         offStep3: 'Find your shop code', offStep3b: "Green ONLINE means it's open now.", offBtn: 'Open official status page',
@@ -485,6 +514,16 @@
         shutterClosed: 'ஷட்டர் மூடியுள்ளது', shutterSub: 'அதிகாரப்பூர்வ கடை நேரம் இல்லை', askBoard: 'இருப்பு தெரியவில்லை. SMS மூலம் கேளுங்கள்.',
         stockTitle: 'இருப்பு விவரங்கள் இன்னும் வெளியிடப்படவில்லை', stockSub: 'உங்கள் கடையில் என்ன உள்ளது என்று ஒரு SMS அனுப்பிக் கேளுங்கள்.', stockBtn: 'SMS மூலம் இருப்பு அறிய (PDS 101)',
         listNote: 'கடைப் பட்டியல்: தமிழ்நாடு அரசின் திறந்த தரவு (2017). சில கடைகள் மாறியிருக்கலாம்.', credit: 'கடைப் பட்டியல்:',
+        crowdTitle: 'நீங்கள் இந்தக் கடையில் இருக்கிறீர்களா?', crowdNone: 'கடந்த 2 மணி நேரத்தில் தகவல் இல்லை. திறந்திருக்கா என்று மற்றவர்களுக்குச் சொல்லுங்கள்.',
+        voteOpen: 'திறந்துள்ளது', voteClosed: 'மூடியுள்ளது', call1967: 'உதவி எண்: 1967 அழைக்கவும்',
+        crowdSaid: (st, n, m) => `${st === 'open' ? 'திறந்துள்ளது' : 'மூடியுள்ளது'}: ${n} பேர் சொன்னார்கள் · கடைசியாக ${m}`,
+        crowdMixed: (o, c, m) => `${o} பேர் திறந்துள்ளது, ${c} பேர் மூடியுள்ளது என்றனர் · கடைசியாக ${m}`,
+        thanks: 'நன்றி! உங்கள் தகவல் அருகிலுள்ள அனைவருக்கும் உதவும்.', tooSoon: 'சில நிமிடங்களுக்கு முன் இந்தக் கடையைப் பற்றிச் சொன்னீர்கள்.', voteFail: 'அனுப்ப முடியவில்லை. இணைப்பைச் சரிபார்க்கவும்.',
+        voteOutside: 'கடை நேரத்தில் மட்டும் தகவல் சொல்லலாம்.',
+        liveOpen: 'இப்போது திறந்துள்ளது', liveClosed: 'இப்போது மூடியுள்ளது', shutReported: 'கடையில் உள்ளவர்கள் மூடியுள்ளது என்றனர்',
+        liveOpenLede: n => `கடையில் உள்ள ${n} பேர் சொன்னது. தவறாகவும் இருக்கலாம்.`,
+        liveClosedLede: n => `கடையில் உள்ள ${n} பேர் மூடியுள்ளது என்றனர்.`,
+        minsAgo: m => m < 1 ? 'இப்போது' : `${m} நிமி முன்`,
         offTitle: 'அதிகாரப்பூர்வ தளத்தில் நேரடி நிலையைப் பாருங்கள்', offSub: 'அரசின் TNPDS தளம் ஒவ்வொரு கடையையும் ONLINE (திறந்துள்ளது) அல்லது Offline (மூடியுள்ளது) என்று காட்டும்.',
         offStep1: 'tnpds.gov.in திறந்து “பொது விநியோக திட்ட அறிக்கைகள்” என்பதைத் தொடவும்.', offStep2: 'உங்கள் மாவட்டம், பகுதியைத் தேர்ந்தெடுக்கவும்:',
         offStep3: 'உங்கள் கடை குறியீட்டைத் தேடவும்', offStep3b: 'பச்சை ONLINE என்றால் இப்போது திறந்துள்ளது.', offBtn: 'அதிகாரப்பூர்வ நிலைப் பக்கத்தைத் திற',
@@ -781,6 +820,56 @@
     }
 
     // ---------- Shop view ----------
+    // ---------- Community reports ----------
+    const REPORTS_API = 'https://namma-ration-reports.sarathramesh-labs.workers.dev';
+    const crowd = {};   // shop id -> { data, at }
+    function deviceId() {
+      let d = store.get('kadaiDevice');
+      if (!d) { d = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2) + Date.now()).replace(/-/g, '').slice(0, 24); store.set('kadaiDevice', d); }
+      return d;
+    }
+    async function fetchCrowd(id, force) {
+      const c = crowd[id];
+      if (!force && c && Date.now() - c.at < 30000) return c.data;
+      try {
+        const r = await fetch(`${REPORTS_API}/status?shops=${encodeURIComponent(id)}`);
+        if (!r.ok) throw 0;
+        const j = await r.json();
+        crowd[id] = { data: j[id] || null, at: Date.now() };
+      } catch (_) { crowd[id] = { data: c ? c.data : null, at: Date.now() }; }
+      return crowd[id].data;
+    }
+    // Majority of the last 2 hours, ties go to the latest report.
+    function verdict(d) {
+      if (!d || !(d.open + d.closed)) return null;
+      const st = d.open === d.closed ? d.latest : d.open > d.closed ? 'open' : 'closed';
+      return { st, n: d[st], mins: Math.max(0, Math.round((Date.now() - d.ts) / 60000)), mixed: d.open && d.closed };
+    }
+    function paintCrowd(s, d) {
+      if (current !== s) return;
+      const hs = hoursState(s), v = verdict(d), inHours = hs.phase === 'open';
+      $('shutSub').textContent = t('shutterSub');
+      $('voteOpen').disabled = $('voteClosed').disabled = !inHours;
+      if (!inHours) { $('crowdLine').textContent = t('voteOutside'); return; }
+      if (!v) { $('crowdLine').textContent = t('crowdNone'); return; }
+      $('crowdLine').textContent = v.mixed ? t('crowdMixed')(d.open, d.closed, t('minsAgo')(v.mins)) : t('crowdSaid')(v.st, v.n, t('minsAgo')(v.mins));
+      document.body.className = v.st === 'open' ? 'open' : 'closed';
+      if (v.st === 'closed') $('shutSub').textContent = t('shutReported');
+      $('headline').textContent = v.st === 'open' ? t('liveOpen') : t('liveClosed');
+      $('lede').textContent = v.st === 'open' ? t('liveOpenLede')(v.n) : t('liveClosedLede')(v.n);
+    }
+    async function vote(status) {
+      const s = current; if (!s) return;
+      $('voteOpen').disabled = $('voteClosed').disabled = true;
+      try {
+        const r = await fetch(`${REPORTS_API}/report`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ shop: s.id, status, device: deviceId() }) });
+        if (r.status === 429) { msg('crowdMsg', t('tooSoon')); }
+        else if (!r.ok) throw 0;
+        else { const j = await r.json(); crowd[s.id] = { data: j.status, at: Date.now() }; msg('crowdMsg', t('thanks')); paintCrowd(s, j.status); }
+      } catch (_) { msg('crowdMsg', t('voteFail')); }
+      setTimeout(() => { if (current === s) $('voteOpen').disabled = $('voteClosed').disabled = hoursState(s).phase !== 'open'; }, 1500);
+    }
+
     function showShop(s, animate = true) {
       current = s;
       const hs = hoursState(s);
@@ -809,6 +898,9 @@
 
       $('offPlace').textContent = [dName(s.district), talukName(s.taluk), s.area].filter(Boolean).filter((v, i, a) => a.indexOf(v) === i).join(' › ');
       $('offCode').textContent = s.id;
+      if (animate) msg('crowdMsg', '');
+      paintCrowd(s, crowd[s.id] && crowd[s.id].data);
+      fetchCrowd(s.id).then(d => paintCrowd(s, d));
       $('smsStatus').href = sms('PDS 102');
       $('smsStock').href = $('smsStockBig').href = sms('PDS 101');
 
@@ -821,6 +913,8 @@
     // ---------- Events ----------
     $('nearBtn').addEventListener('click', locate);
     $('q').addEventListener('input', renderSuggest);
+    $('voteOpen').addEventListener('click', () => vote('open'));
+    $('voteClosed').addEventListener('click', () => vote('closed'));
     $('q').addEventListener('keydown', e => {
       if (e.key !== 'Enter') return;
       const code = norm($('q').value);
