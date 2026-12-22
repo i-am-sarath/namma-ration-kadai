@@ -183,11 +183,27 @@
     .codebox input:focus { outline: none; border-color: var(--green); }
     .go { border: 0; border-radius: 16px; background: var(--turmeric); color: var(--green); padding: 0 18px; font: 800 1.05rem var(--head); min-width: 64px; }
     .hint { font-size: .8rem; color: var(--muted); margin: 8px 2px 0; }
-    details.browse { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 12px; }
-    details.browse summary { cursor: pointer; font-weight: 700; color: var(--green); list-style: none; display: flex; align-items: center; gap: 8px; min-height: 40px; }
-    details.browse summary::-webkit-details-marker { display: none; }
-    details.browse summary::after { content: "›"; margin-left: auto; font-size: 1.4rem; transition: transform .2s; }
-    details.browse[open] summary::after { transform: rotate(90deg); }
+    .searchbox { position: relative; }
+    .searchbox svg { position: absolute; left: 15px; top: 50%; margin-top: -11px; color: var(--muted); }
+    .searchbox input { width: 100%; padding: 15px 16px 15px 46px; border-radius: 16px; border: 2px solid var(--line); background: var(--paper); font-size: 1.02rem; min-height: 56px; }
+    .searchbox input:focus { outline: none; border-color: var(--green); }
+    .kind { font-size: .68rem; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: var(--turmeric-soft); color: #7a5200; white-space: nowrap; }
+    #picker { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 14px; }
+    .crumbs { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 10px; }
+    .crumbs button { border: 0; background: #f1ebe0; color: var(--ink); padding: 7px 12px; border-radius: 999px; font-size: .84rem; font-weight: 700; min-height: 34px; }
+    .crumbs button:last-child { background: var(--green); color: #fff; }
+    .crumbs i { color: var(--muted); font-style: normal; }
+    h3.steph { font: 800 1.2rem/1.2 var(--head); margin: 4px 0 12px; }
+    .chips { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; }
+    .chip { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; text-align: left; padding: 12px 13px; border-radius: 16px; border: 1.5px solid var(--line); background: #fff; min-height: 64px; transition: border-color .15s, transform .1s; }
+    .chip:active { transform: scale(.98); }
+    .chip:hover { border-color: var(--green); }
+    .chip b { font-size: .98rem; line-height: 1.2; }
+    .chip span { font-size: .8rem; color: var(--muted); line-height: 1.25; }
+    .chip em { font-style: normal; font-size: .72rem; font-weight: 700; color: var(--leaf); margin-top: 3px; }
+    .chip.soon { background: transparent; border-style: dashed; }
+    .chip.soon b { color: var(--muted); }
+    .chip.soon em { color: var(--muted); font-weight: 500; }
     .row2 { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; margin-top: 10px; }
     .sel, .search { width: 100%; padding: 13px 14px; border-radius: 14px; border: 1.5px solid var(--line); background: #fff; font-size: 16px; appearance: none; -webkit-appearance: none; min-height: 48px; }
     .search { margin-top: 8px; }
@@ -276,25 +292,22 @@
       <div id="geoMsg" class="msg hidden" role="status"></div>
       <ul id="nearList" class="list" aria-label="Nearby shops"></ul>
 
-      <div class="or" data-t="or">or</div>
+      <div class="or" data-t="or">or pick your place</div>
 
-      <form id="codeForm" class="codebox" autocomplete="off">
-        <label for="codeInput" class="hidden" data-t="codeLabel">Shop code</label>
-        <input id="codeInput" inputmode="text" maxlength="12" data-tp="codePh" placeholder="Enter shop code" aria-describedby="codeHint" />
-        <button class="go" type="submit" data-t="go">Go</button>
-      </form>
-      <p class="hint" id="codeHint" data-t="codeHint">The code is printed on your smart card and on the shop board, like 01PM001.</p>
-      <div id="codeMsg" class="msg hidden" role="status"></div>
+      <div class="searchbox">
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="q" type="search" autocomplete="off" enterkeyhint="search" data-tp="qPh" placeholder="Type village, area, taluk or shop code" aria-label="Search" />
+      </div>
+      <p class="hint" data-t="codeHint">The shop code is on your smart card and the shop board, like 01PM001.</p>
+      <ul id="suggest" class="list hidden" aria-label="Search results"></ul>
 
-      <details class="browse" id="browse">
-        <summary data-t="browse">Browse by district and taluk</summary>
-        <div class="row2">
-          <select id="districtSelect" class="sel" aria-label="District"></select>
-          <select id="talukSelect" class="sel" aria-label="Taluk"></select>
-        </div>
-        <input id="search" class="search" type="search" data-tp="searchPh" placeholder="Search shop name or area" aria-label="Search" />
-        <ul id="browseList" class="list" aria-label="Shops"></ul>
-      </details>
+      <div id="picker">
+        <nav class="crumbs" id="crumbs" aria-label="Your place"></nav>
+        <h3 class="steph" id="stepTitle">—</h3>
+        <div class="chips" id="chips"></div>
+        <ul id="pickList" class="list" aria-label="Shops"></ul>
+        <div id="pickMsg" class="msg hidden" role="status"></div>
+      </div>
     </section>
 
     <!-- ===== Shop view ===== -->
@@ -380,6 +393,19 @@
       other:   [[9 * 60, 13 * 60], [14 * 60, 18 * 60]]
     };
 
+    // All 38 districts of Tamil Nadu (English, Tamil).
+    const DISTRICTS = [
+      ['Ariyalur','அரியலூர்'],['Chengalpattu','செங்கல்பட்டு'],['Chennai','சென்னை'],['Coimbatore','கோயம்புத்தூர்'],['Cuddalore','கடலூர்'],
+      ['Dharmapuri','தருமபுரி'],['Dindigul','திண்டுக்கல்'],['Erode','ஈரோடு'],['Kallakurichi','கள்ளக்குறிச்சி'],['Kancheepuram','காஞ்சிபுரம்'],
+      ['Kanniyakumari','கன்னியாகுமரி'],['Karur','கரூர்'],['Krishnagiri','கிருஷ்ணகிரி'],['Madurai','மதுரை'],['Mayiladuthurai','மயிலாடுதுறை'],
+      ['Nagapattinam','நாகப்பட்டினம்'],['Namakkal','நாமக்கல்'],['Nilgiris','நீலகிரி'],['Perambalur','பெரம்பலூர்'],['Pudukkottai','புதுக்கோட்டை'],
+      ['Ramanathapuram','இராமநாதபுரம்'],['Ranipet','இராணிப்பேட்டை'],['Salem','சேலம்'],['Sivaganga','சிவகங்கை'],['Tenkasi','தென்காசி'],
+      ['Thanjavur','தஞ்சாவூர்'],['Theni','தேனி'],['Thoothukudi','தூத்துக்குடி'],['Tiruchirappalli','திருச்சிராப்பள்ளி'],['Tirunelveli','திருநெல்வேலி'],
+      ['Tirupathur','திருப்பத்தூர்'],['Tiruppur','திருப்பூர்'],['Tiruvallur','திருவள்ளூர்'],['Tiruvannamalai','திருவண்ணாமலை'],['Tiruvarur','திருவாரூர்'],
+      ['Vellore','வேலூர்'],['Viluppuram','விழுப்புரம்'],['Virudhunagar','விருதுநகர்']
+    ];
+    const DIST_TA = Object.fromEntries(DISTRICTS);
+
     const ITEMS = [
       { key: 'Rice', icon: '🍚', ta: 'அரிசி' },
       { key: 'Sugar', icon: '🧂', ta: 'சர்க்கரை' },
@@ -400,9 +426,12 @@
         hoursOpenT: (e) => `Open until ${e}`, hoursClosedT: 'Outside shop hours',
         open: 'Open now', closed: 'Closed now', openLede: 'The billing machine is working. Go ahead.', closedLede: 'No billing right now. Save yourself the trip.',
         near: 'Find shops near me', locating: 'Finding your location…', or: 'or', codeLabel: 'Shop code', codePh: 'Enter shop code', go: 'Go',
-        codeHint: 'The code is printed on your smart card and on the shop board, like 01PM001.',
+        codeHint: 'The shop code is on your smart card and the shop board, like 01PM001.',
         codeNotFound: "We don't have that shop code yet. Check the code, or browse by taluk below.",
-        browse: 'Browse by district and taluk', searchPh: 'Search shop name or area', all: 'All',
+        or: 'or pick your place', qPh: 'Type village, area, taluk or shop code', tn: 'Tamil Nadu',
+        stepDistrict: 'Tap your district', stepTaluk: 'Tap your taluk', stepArea: 'Tap your area', stepShop: 'Choose your shop',
+        shopsN: n => n === 1 ? '1 shop' : `${n} shops`, soon: 'Coming soon', soonMsg: d => `Shops in ${d} aren't added yet. Use the SMS check for now.`,
+        kDistrict: 'District', kTaluk: 'Taluk', kArea: 'Area', kShop: 'Shop', allAreas: 'All shops in this taluk',
         noResults: 'No shops match.', nearest: 'Nearest', away: 'away',
         geoDenied: 'Location is off. Allow location for this site, or type your shop code.',
         geoFail: "Couldn't get your location. Type your shop code instead.",
@@ -434,7 +463,11 @@
         near: 'அருகிலுள்ள கடைகள்', locating: 'உங்கள் இருப்பிடம் தேடப்படுகிறது…', or: 'அல்லது', codeLabel: 'கடை குறியீடு', codePh: 'கடை குறியீட்டை உள்ளிடவும்', go: 'செல்',
         codeHint: 'குறியீடு உங்கள் ஸ்மார்ட் கார்டிலும் கடை பலகையிலும் இருக்கும், எ.கா. 01PM001.',
         codeNotFound: 'இந்தக் குறியீடு இன்னும் எங்களிடம் இல்லை. சரிபார்க்கவும், அல்லது கீழே வட்டம் வாரியாகத் தேடவும்.',
-        browse: 'மாவட்டம், வட்டம் வாரியாகத் தேடு', searchPh: 'கடை பெயர் அல்லது பகுதி', all: 'அனைத்தும்',
+        or: 'அல்லது உங்கள் ஊரைத் தேர்ந்தெடுங்கள்', qPh: 'ஊர், பகுதி, வட்டம் அல்லது கடை குறியீடு', tn: 'தமிழ்நாடு',
+        stepDistrict: 'உங்கள் மாவட்டத்தைத் தொடவும்', stepTaluk: 'உங்கள் வட்டத்தைத் தொடவும்', stepArea: 'உங்கள் பகுதியைத் தொடவும்', stepShop: 'உங்கள் கடையைத் தேர்ந்தெடுங்கள்',
+        shopsN: n => `${n} கடைகள்`, soon: 'விரைவில்', soonMsg: d => `${d} கடைகள் இன்னும் சேர்க்கப்படவில்லை. இப்போதைக்கு SMS மூலம் சரிபார்க்கவும்.`,
+        kDistrict: 'மாவட்டம்', kTaluk: 'வட்டம்', kArea: 'பகுதி', kShop: 'கடை', allAreas: 'இந்த வட்டத்தின் எல்லா கடைகளும்',
+        searchPh: 'கடை பெயர் அல்லது பகுதி', all: 'அனைத்தும்',
         noResults: 'கடை எதுவும் இல்லை.', nearest: 'அருகில்', away: 'தொலைவில்',
         geoDenied: 'இருப்பிட அனுமதி இல்லை. அனுமதி கொடுக்கவும், அல்லது கடை குறியீட்டை உள்ளிடவும்.',
         geoFail: 'இருப்பிடம் கிடைக்கவில்லை. கடை குறியீட்டை உள்ளிடவும்.',
@@ -570,26 +603,94 @@
       $('mini').classList.remove('hidden');
       $('shopView').classList.add('hidden');
       $('finder').classList.remove('hidden');
-      fillDistricts(); renderBrowse();
-      if (lastPos) renderNear(lastPos);
+      renderPick();
+      if (lastPos) renderNear(lastPos); else autoLocate();
     }
-    function fillDistricts() {
-      const ds = $('districtSelect'), keep = ds.value;
-      ds.replaceChildren(new Option(t('all'), ''), ...uniq(data.shops.map(s => s.district)).map(d => new Option(d, d)));
-      ds.value = keep; fillTaluks();
+    let pick = { district: '', taluk: '', area: '' };
+    const count = f => data.shops.filter(f).length;
+    const dName = d => lang === 'ta' && DIST_TA[d] ? DIST_TA[d] : d;
+    const dSub = d => lang === 'ta' ? d : (DIST_TA[d] || '');
+    function chip(title, sub, extra, onTap, soon) {
+      const b = el('button', 'chip' + (soon ? ' soon' : '')); b.type = 'button';
+      b.append(el('b', null, title));
+      if (sub) b.append(el('span', null, sub));
+      if (extra) b.append(el('em', null, extra));
+      b.onclick = onTap; return b;
     }
-    function fillTaluks() {
-      const d = $('districtSelect').value, ts = $('talukSelect'), keep = ts.value;
-      ts.replaceChildren(new Option(t('all'), ''), ...uniq(data.shops.filter(s => !d || s.district === d).map(s => s.taluk)).map(x => new Option(x, x)));
-      ts.value = [...ts.options].some(o => o.value === keep) ? keep : '';
+    function setPick(p) { pick = { district: '', taluk: '', area: '', ...p }; msg('pickMsg', ''); renderPick(); $('picker').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    function renderPick() {
+      const { district: d, taluk: tk, area: ar } = pick;
+      // breadcrumbs
+      const cr = $('crumbs'); cr.replaceChildren();
+      const crumb = (label, p) => { const b = el('button', null, label); b.type = 'button'; b.onclick = () => setPick(p); cr.append(b); };
+      crumb(t('tn'), {});
+      if (d) { cr.append(el('i', null, '›')); crumb(dName(d), { district: d }); }
+      if (tk) { cr.append(el('i', null, '›')); crumb(tk, { district: d, taluk: tk }); }
+      if (ar) { cr.append(el('i', null, '›')); crumb(ar === '*' ? t('allAreas') : ar, { district: d, taluk: tk, area: ar }); }
+
+      const chips = $('chips'), list = $('pickList');
+      chips.replaceChildren(); list.replaceChildren();
+      const inD = s => s.district === d, inT = s => inD(s) && s.taluk === tk;
+
+      if (!d) {
+        $('stepTitle').textContent = t('stepDistrict');
+        const names = uniq([...DISTRICTS.map(x => x[0]), ...data.shops.map(s => s.district)]);
+        names.sort((a, b) => dName(a).localeCompare(dName(b), lang));
+        names.forEach(n => {
+          const c = count(s => s.district === n);
+          chips.append(chip(dName(n), dSub(n), c ? t('shopsN')(c) : t('soon'),
+            () => c ? setPick({ district: n }) : msg('pickMsg', t('soonMsg')(dName(n))), !c));
+        });
+        return;
+      }
+      if (!tk) {
+        $('stepTitle').textContent = t('stepTaluk');
+        uniq(data.shops.filter(inD).map(s => s.taluk)).forEach(n =>
+          chips.append(chip(n, null, t('shopsN')(count(s => inD(s) && s.taluk === n)), () => setPick({ district: d, taluk: n }))));
+        return;
+      }
+      const areas = uniq(data.shops.filter(inT).map(s => s.area));
+      const showShops = ar || areas.length < 2 || count(inT) <= 6;
+      if (!showShops) {
+        $('stepTitle').textContent = t('stepArea');
+        areas.forEach(n => chips.append(chip(n, null, t('shopsN')(count(s => inT(s) && s.area === n)), () => setPick({ district: d, taluk: tk, area: n }))));
+        chips.append(chip(t('allAreas'), null, t('shopsN')(count(inT)), () => setPick({ district: d, taluk: tk, area: '*' })));
+        return;
+      }
+      $('stepTitle').textContent = t('stepShop');
+      data.shops.filter(s => inT(s) && (!ar || ar === '*' || s.area === ar)).forEach(s => list.append(shopRow(s)));
     }
-    function renderBrowse() {
-      const q = $('search').value.trim().toLowerCase(), d = $('districtSelect').value, tk = $('talukSelect').value;
-      const list = data.shops.filter(s => (!d || s.district === d) && (!tk || s.taluk === tk) &&
-        (!q || [s.id, s.name, s.area].some(v => (v || '').toLowerCase().includes(q)))).slice(0, 60);
-      const ul = $('browseList'); ul.replaceChildren();
-      if (!list.length) ul.append(el('li', 'empty', t('noResults')));
-      list.forEach(s => ul.append(shopRow(s)));
+    function renderSuggest() {
+      const raw = $('q').value.trim(), q = raw.toLowerCase(), code = norm(raw), ul = $('suggest');
+      ul.replaceChildren();
+      if (q.length < 2) { ul.classList.add('hidden'); $('picker').classList.remove('hidden'); return; }
+      ul.classList.remove('hidden'); $('picker').classList.add('hidden');
+      const has = v => (v || '').toLowerCase().includes(q);
+      const out = [];
+      const row = (kind, title, sub, onTap) => {
+        const li = el('li'), b = el('button', 'shop-row'); b.type = 'button';
+        const m = el('span', 'm'); m.append(el('span', 'nm', title)); if (sub) m.append(el('span', 'sb', sub));
+        b.append(m, el('span', 'kind', kind)); b.onclick = onTap; li.append(b); out.push(li);
+      };
+      data.shops.filter(s => norm(s.id) === code).forEach(s => out.push(shopRow(s)));
+      uniq([...DISTRICTS.map(x => x[0]), ...data.shops.map(s => s.district)]).filter(n => has(n) || has(DIST_TA[n])).slice(0, 4)
+        .forEach(n => row(t('kDistrict'), dName(n), dSub(n), () => { $('q').value = ''; renderSuggest(); count(s => s.district === n) ? setPick({ district: n }) : (setPick({}), msg('pickMsg', t('soonMsg')(dName(n)))); }));
+      const seenT = new Set(), seenA = new Set();
+      data.shops.forEach(s => {
+        const tk = s.district + '|' + s.taluk, ak = tk + '|' + s.area;
+        if (has(s.taluk) && !seenT.has(tk) && seenT.size < 4) { seenT.add(tk); row(t('kTaluk'), s.taluk, dName(s.district), () => { $('q').value = ''; renderSuggest(); setPick({ district: s.district, taluk: s.taluk }); }); }
+        if (s.area && has(s.area) && !seenA.has(ak) && seenA.size < 5) { seenA.add(ak); row(t('kArea'), s.area, `${s.taluk} · ${dName(s.district)}`, () => { $('q').value = ''; renderSuggest(); setPick({ district: s.district, taluk: s.taluk, area: s.area }); }); }
+      });
+      data.shops.filter(s => norm(s.id) !== code && (has(s.name) || has(s.id))).slice(0, 8).forEach(s => out.push(shopRow(s)));
+      if (!out.length) out.push(el('li', 'empty', t('noResults')));
+      ul.append(...out);
+    }
+    async function autoLocate() {
+      try {
+        if (!navigator.permissions) return;
+        const st = await navigator.permissions.query({ name: 'geolocation' });
+        if (st.state === 'granted') locate();
+      } catch (_) {}
     }
     function renderNear(pos) {
       const withLoc = data.shops.filter(s => typeof s.lat === 'number' && typeof s.lng === 'number')
@@ -611,7 +712,7 @@
       }, err => {
         btn.disabled = false; btn.querySelector('span').textContent = t('near');
         msg('geoMsg', err.code === 1 ? t('geoDenied') : t('geoFail'));
-        $('codeInput').focus();
+        $('q').focus();
       }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 300000 });
     }
 
@@ -671,17 +772,13 @@
 
     // ---------- Events ----------
     $('nearBtn').addEventListener('click', locate);
-    $('codeForm').addEventListener('submit', e => {
-      e.preventDefault();
-      const code = norm($('codeInput').value);
-      if (!code) return;
-      const s = data.shops.find(x => norm(x.id) === code) || data.shops.find(x => norm(x.id).endsWith(code));
-      if (s) { msg('codeMsg', ''); choose(s); } else msg('codeMsg', t('codeNotFound'));
+    $('q').addEventListener('input', renderSuggest);
+    $('q').addEventListener('keydown', e => {
+      if (e.key !== 'Enter') return;
+      const s = data.shops.find(x => norm(x.id) === norm($('q').value));
+      if (s) choose(s);
     });
-    $('districtSelect').addEventListener('change', () => { fillTaluks(); renderBrowse(); });
-    $('talukSelect').addEventListener('change', renderBrowse);
-    $('search').addEventListener('input', renderBrowse);
-    $('changeBtn').addEventListener('click', () => { showFinder(); window.scrollTo({ top: 0 }); });
+    $('changeBtn').addEventListener('click', () => { if (current) pick = { district: current.district || '', taluk: current.taluk || '', area: '' }; showFinder(); window.scrollTo({ top: 0 }); });
     $('refreshBtn').addEventListener('click', async () => {
       const b = $('refreshBtn'); b.classList.add('busy'); b.disabled = true;
       await load();

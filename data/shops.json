@@ -110,6 +110,276 @@
         "Wheat": true,
         "Kerosene": false
       }
+    },
+    {
+      "id": "02MY001",
+      "district": "Chennai",
+      "taluk": "Mylapore",
+      "name": "Mylapore FPS - 1",
+      "area": "Mylapore",
+      "lat": 13.0325,
+      "lng": 80.2668,
+      "isOpen": true,
+      "items": {
+        "Rice": true,
+        "Sugar": false,
+        "Toor Dal": true,
+        "Palmolein Oil": true,
+        "Wheat": false,
+        "Kerosene": true
+      }
+    },
+    {
+      "id": "02MY002",
+      "district": "Chennai",
+      "taluk": "Mylapore",
+      "name": "Mylapore FPS - 2",
+      "area": "Mylapore",
+      "lat": 13.0334,
+      "lng": 80.2662,
+      "isOpen": true,
+      "items": {
+        "Rice": true,
+        "Sugar": false,
+        "Toor Dal": true,
+        "Palmolein Oil": true,
+        "Wheat": false,
+        "Kerosene": false
+      }
+    },
+    {
+      "id": "02MY003",
+      "district": "Chennai",
+      "taluk": "Mylapore",
+      "name": "Mandaveli FPS - 1",
+      "area": "Mandaveli",
+      "lat": 13.0274,
+      "lng": 80.2629,
+      "isOpen": false,
+      "items": {
+        "Rice": true,
+        "Sugar": false,
+        "Toor Dal": true,
+        "Palmolein Oil": true,
+        "Wheat": true,
+        "Kerosene": true
+      }
+    },
+    {
+      "id": "02MY004",
+      "district": "Chennai",
+      "taluk": "Mylapore",
+      "name": "Royapettah FPS - 1",
+      "area": "Royapettah",
+      "lat": 13.0565,
+      "lng": 80.2614,
+      "isOpen": true,
+      "items": {
+        "Rice": true,
+        "Sugar": true,
+        "Toor Dal": false,
+        "Palmolein Oil": true,
+        "Wheat": true,
+        "Kerosene": true
+      }
+    },
+    {
+      "id": "03CN001",
+      "district": "Coimbatore",
+      "taluk": "Coimbatore North",
+      "name": "Gandhipuram FPS - 1",
+      "area": "Gandhipuram",
+      "lat": 11.0182,
+      "lng": 76.968,
+      "isOpen": true,
+      "items": {
+        "Rice": true,
+        "Sugar": false,
+        "Toor Dal": true,
+        "Palmolein Oil": false,
+        "Wheat": false,
+        "Kerosene": true
+      }
+    },
+    {
+      "id": "03CN002",
+      "district": "Coimbatore",
+      "taluk": "Coimbatore North",
+      "name": "Gandhipuram FPS - 2",
+      "area": "Gandhipuram",
+      "lat": 11.0174,
+      "lng": 76.9688,
+      "isOpen": false,
+      "items": {
+        "Rice": true,
+        "Sugar": true,
+        "Toor Dal": false,
+        "Palmolein Oil": true,
+        "Wheat": true,
+        "Kerosene": false
+      }
+    },
+    {
+      "id": "03CN003",
+      "district": "Coimbatore",
+      "taluk": "Coimbatore North",
+      "name": "R.S. Puram FPS - 1",
+      "area": "R.S. Puram",
+      "lat": 11.0061,
+      "lng": 76.9499,
+      "isOpen": true,
+      "items": {
+        "Rice": true,
+        "Sugar": false,
+        "Toor Dal": false,
+        "Palmolein Oil": false,
+        "Wheat": true,
+        "Kerosene": false
+      }
+    },
+    {
+      "id": "04ME001",
+      "district": "Madurai",
+      "taluk": "Madurai East",
+      "name": "Anna Nagar FPS - 1",
+      "area": "Anna Nagar",
+      "lat": 9.9308,
+      "lng": 78.1456,
+      "isOpen": true,
+      "items": {
+        "Rice": false,
+        "Sugar": false,
+        "Toor Dal": false,
+        "Palmolein Oil": false,
+        "Wheat": true,
+        "Kerosene": false
+      }
+    },
+    {
+      "id": "04ME002",
+      "district": "Madurai",
+      "taluk": "Madurai East",
+      "name": "Anna Nagar FPS - 2",
+      "area": "Anna Nagar",
+      "lat": 9.9312,
+      "lng": 78.1489,
+      "isOpen": false,
+      "items": {
+        "Rice": true,
+        "Sugar": true,
+        "Toor Dal": false,
+        "Palmolein Oil": true,
+        "Wheat": false,
+        "Kerosene": true
+      }
+    },
+    {
+      "id": "04ME003",
+      "district": "Madurai",
+      "taluk": "Madurai East",
+      "name": "Anna Nagar FPS - 3",
+      "area": "Anna Nagar",
+      "lat": 9.9269,
+      "lng": 78.1415,
+      "isOpen": false,
+      "items": {
+        "Rice": true,
+        "Sugar": true,
+        "Toor Dal": true,
+        "Palmolein Oil": false,
+        "Wheat": true,
+        "Kerosene": true
+      }
+    },
+    {
+      "id": "04ME004",
+      "district": "Madurai",
+      "taluk": "Madurai East",
+      "name": "K.K. Nagar FPS - 1",
+      "area": "K.K. Nagar",
+      "lat": 9.9334,
+      "lng": 78.1521,
+      "isOpen": false,
+      "items": {
+        "Rice": false,
+        "Sugar": true,
+        "Toor Dal": true,
+        "Palmolein Oil": true,
+        "Wheat": false,
+        "Kerosene": false
+      }
+    },
+    {
+      "id": "04ME005",
+      "district": "Madurai",
+      "taluk": "Madurai East",
+      "name": "K.K. Nagar FPS - 2",
+      "area": "K.K. Nagar",
+      "lat": 9.9302,
+      "lng": 78.1464,
+      "isOpen": true,
+      "items": {
+        "Rice": true,
+        "Sugar": false,
+        "Toor Dal": false,
+        "Palmolein Oil": true,
+        "Wheat": true,
+        "Kerosene": true
+      }
+    },
+    {
+      "id": "04ME006",
+      "district": "Madurai",
+      "taluk": "Madurai East",
+      "name": "Tallakulam FPS - 1",
+      "area": "Tallakulam",
+      "lat": 9.9386,
+      "lng": 78.1335,
+      "isOpen": false,
+      "items": {
+        "Rice": true,
+        "Sugar": false,
+        "Toor Dal": false,
+        "Palmolein Oil": false,
+        "Wheat": true,
+        "Kerosene": false
+      }
+    },
+    {
+      "id": "04ME007",
+      "district": "Madurai",
+      "taluk": "Madurai East",
+      "name": "Tallakulam FPS - 2",
+      "area": "Tallakulam",
+      "lat": 9.9418,
+      "lng": 78.136,
+      "isOpen": false,
+      "items": {
+        "Rice": true,
+        "Sugar": true,
+        "Toor Dal": true,
+        "Palmolein Oil": false,
+        "Wheat": true,
+        "Kerosene": true
+      }
+    },
+    {
+      "id": "04ME008",
+      "district": "Madurai",
+      "taluk": "Madurai East",
+      "name": "Othakadai FPS - 1",
+      "area": "Othakadai",
+      "lat": 9.9527,
+      "lng": 78.1853,
+      "isOpen": true,
+      "items": {
+        "Rice": true,
+        "Sugar": true,
+        "Toor Dal": true,
+        "Palmolein Oil": true,
+        "Wheat": true,
+        "Kerosene": true
+      }
     }
   ]
 }

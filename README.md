@@ -41,3 +41,11 @@ Not affiliated with the Tamil Nadu Civil Supplies Department. Shows public repor
 - [ ] Confirm TNPDS public reports expose per-shop open status and stock without login, and fill in `scraper/fetch_tnpds.py`.
 - [ ] Check the scraper works from GitHub's US runners (Indian government sites sometimes block foreign IPs). If not, run it from a machine in India on a cron and push.
 - [ ] Confirm the SMS number in `index.html` (`SMS_NUMBER`). Currently 9980904040 per a 2018 Civil Supplies notice: `PDS 101` = stock, `PDS 102` = open/close.
+
+## Getting every shop in Tamil Nadu
+
+Tamil Nadu has roughly 35,000+ ration shops. The picker already lists all 38 districts and builds taluk › area › shop steps from whatever is in `data/shops.json`; districts with no shops show "Coming soon".
+
+- No open, downloadable list of all shops was found (tn.data.gov.in has a 2017 entry with no file or API). The scraper (run from India) is the realistic source.
+- "Find shops near me" needs `lat`/`lng` per shop. TNPDS doesn't publish coordinates, so these need another source (e.g. crowd-sourced "I'm at my shop" pins).
+- At full size, split data into one file per district (`data/districts/<name>.json`) so phones only download what they need.
