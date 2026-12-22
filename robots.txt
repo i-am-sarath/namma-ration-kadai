@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://i-am-sarath.github.io/namma-ration-kadai/sitemap.xml
