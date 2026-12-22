@@ -4,21 +4,21 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Namma Ration Kadai · Is my ration shop open?</title>
-  <meta name="claude:search" content="Namma Ration Kadai is a mobile web app that shows whether a Tamil Nadu ration shop is open and which commodities are in stock. People find the nearest shop with their location or by typing a shop code, then see an illustrated storefront whose shutter rolls up when the shop is open. Bold green and turmeric colours, English and Tamil, SMS fallback and a preview-data notice." />
+  <meta name="claude:search" content="Namma Ration Kadai is a mobile web app for finding a Tamil Nadu ration shop. People tap district, taluk and area, or type a shop code, then see an illustrated storefront with the official shop hours and a button to check stock by SMS. Bold green and turmeric colours, English and Tamil." />
   <meta name="google-site-verification" content="yzRq7wodux_ir8M--xCeLy1H83NspDE4qnifSErlRtE" />
-  <meta name="description" content="Namma Ration Kadai (நம்ம ரேஷன் கடை): check if your Tamil Nadu ration shop is open and what's in stock today. Rice, sugar, dal, oil. Free, no login." />
+  <meta name="description" content="Namma Ration Kadai (நம்ம ரேஷன் கடை): find your Tamil Nadu ration shop, see its usual opening hours and check stock by SMS. Free, no login." />
   <meta name="keywords" content="Namma Ration Kadai, நம்ம ரேஷன் கடை, ration shop open, ration kadai, Tamil Nadu ration shop status, TNPDS, fair price shop" />
   <link rel="canonical" href="https://i-am-sarath.github.io/namma-ration-kadai/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Namma Ration Kadai" />
   <meta property="og:title" content="Namma Ration Kadai · Is my ration shop open?" />
-  <meta property="og:description" content="Check if your Tamil Nadu ration shop is open and what's in stock today. Free, no login." />
+  <meta property="og:description" content="Find your Tamil Nadu ration shop, see its usual opening hours and check stock by SMS. Free, no login." />
   <meta property="og:url" content="https://i-am-sarath.github.io/namma-ration-kadai/" />
   <meta property="og:image" content="https://i-am-sarath.github.io/namma-ration-kadai/icons/icon-512.png" />
   <meta property="og:locale" content="en_IN" />
   <meta property="og:locale:alternate" content="ta_IN" />
   <meta name="twitter:card" content="summary" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Namma Ration Kadai","alternateName":["நம்ம ரேஷன் கடை","Namma Ration Kadai app"],"url":"https://i-am-sarath.github.io/namma-ration-kadai/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":["en","ta"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"description":"Free community app to check if a Tamil Nadu ration shop is open and what is in stock today.","areaServed":{"@type":"State","name":"Tamil Nadu"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Namma Ration Kadai","alternateName":["நம்ம ரேஷன் கடை","Namma Ration Kadai app"],"url":"https://i-am-sarath.github.io/namma-ration-kadai/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":["en","ta"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"description":"Free community app to find a Tamil Nadu ration shop, see its usual opening hours and check stock by SMS.","areaServed":{"@type":"State","name":"Tamil Nadu"}}</script>
   <meta name="theme-color" content="#0c4a2e" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" href="./icons/icon.svg" type="image/svg+xml" />
@@ -57,6 +57,14 @@
     }
     body.closed { --field: var(--red); }
     body.welcome { --field: var(--green); }
+    /* Usual shop hours, live status unknown: neutral turmeric, never green */
+    body.usual { --field: var(--turmeric); }
+    body.usual .field { color: var(--ink); }
+    body.usual .brand b { color: var(--green); }
+    body.usual .logo { background: var(--green); color: var(--turmeric); }
+    body.usual .lang { background: rgba(26,22,18,.12); }
+    body.usual .lang button { color: var(--ink); opacity: 1; }
+    body.usual .kicker, body.usual .lede { opacity: 1; }
     button, input, select { font: inherit; color: inherit; }
     button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
     :focus-visible { outline: 3px solid var(--turmeric); outline-offset: 2px; }
@@ -85,11 +93,11 @@
     .headline { position: relative; margin-top: 26px; }
     .kicker { font-size: .9rem; font-weight: 500; opacity: .85; display: flex; align-items: center; gap: 8px; }
     .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--turmeric); position: relative; }
-    body.open .dot { background: #6ef0a2; }
-    body.open .dot::after { content: ""; position: absolute; inset: -5px; border-radius: 50%; border: 2px solid #6ef0a2; animation: ping 1.8s ease-out infinite; }
+    body.usual .dot { background: var(--ink); }
     body.closed .dot { background: #ffb4ab; }
-    @keyframes ping { from { transform: scale(.5); opacity: .9 } to { transform: scale(1.7); opacity: 0 } }
     h1 { font: 800 clamp(2.4rem, 11vw, 3.3rem)/1.02 var(--head); font-stretch: 112%; margin: 8px 0 8px; letter-spacing: -.01em; }
+    :lang(ta) h1 { font-size: clamp(2rem, 9vw, 2.8rem); line-height: 1.22; }
+    :lang(ta) .sec h2 { line-height: 1.35; }
     .lede { margin: 0; font-size: 1.02rem; opacity: .9; max-width: 34ch; }
 
     /* ---------- Storefront illustration ---------- */
@@ -124,7 +132,7 @@
       border-bottom: 9px solid #3d4650;
     }
     .shutter::after { content: ""; position: absolute; bottom: 9px; left: 50%; width: 56px; height: 7px; margin-left: -28px; background: #2d343b; border-radius: 4px; }
-    body.open .store.go .shutter { transform: translateY(calc(-100% + 16px)); }
+    body.usual .store.go .shutter { transform: translateY(calc(-100% + 16px)); }
     .lock { background: rgba(20,16,12,.88); color: #fff; border-radius: 16px; padding: 14px 18px; text-align: center; max-width: 80%; }
     .lock svg { width: 28px; height: 28px; stroke: #ffb4ab; }
     .lock b { display: block; font: 800 1.05rem/1.2 var(--head); color: #ffb4ab; margin-top: 4px; }
@@ -137,12 +145,11 @@
       background: rgba(255,255,255,.08); border-bottom: 4px solid rgba(0,0,0,.25);
       opacity: 0; transform: translateY(10px);
     }
-    body.open .store.go .sack { animation: up .5s ease-out forwards; animation-delay: calc(1s + var(--i) * 80ms); }
+    body.usual .store.go .sack { animation: up .5s ease-out forwards; animation-delay: calc(1s + var(--i) * 80ms); }
     @keyframes up { to { opacity: 1; transform: none; } }
     .sack .e { font-size: 1.9rem; line-height: 1.1; display: block; }
     .sack .n { font-size: .72rem; font-weight: 700; display: block; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .sack.no .e { filter: grayscale(1); opacity: .35; }
-    .sack.no .n { opacity: .5; text-decoration: line-through; }
+    .askboard { position: absolute; z-index: 2; left: 14px; right: 14px; bottom: 14px; background: #1f3b2d; color: #fff; border: 3px solid #a8744a; border-radius: 10px; padding: 9px 10px; text-align: center; font: 700 .86rem/1.3 var(--head); }
     .step { height: 14px; background: #b9a17a; border-top: 3px solid #cdb68e; }
 
     /* ---------- Content ---------- */
@@ -150,21 +157,10 @@
     .sec { margin-top: 26px; }
     .sec h2 { font: 800 1.35rem/1.15 var(--head); margin: 0 0 4px; }
     .sec p.sub { margin: 0 0 14px; color: var(--muted); font-size: .92rem; }
-    .stock { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
-    .tile { display: flex; align-items: center; gap: 10px; padding: 12px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); }
-    .tile .e { font-size: 1.6rem; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 12px; background: var(--leaf-soft); flex: none; }
-    .tile .t { font-weight: 700; font-size: .95rem; line-height: 1.2; }
-    .tile .s { font-size: .78rem; font-weight: 700; color: var(--leaf); }
-    .tile.no { background: transparent; border-style: dashed; }
-    .tile.no .e { background: #f1ebe0; filter: grayscale(1); }
-    .tile.no .t { color: var(--muted); }
-    .tile.no .s { color: var(--muted); font-weight: 500; }
-
-    .meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 14px; font-size: .86rem; color: var(--muted); }
-    .chip-btn { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: var(--card); padding: 8px 12px; border-radius: 999px; font-weight: 700; font-size: .85rem; min-height: 40px; }
-    .chip-btn svg { width: 16px; height: 16px; }
-    .busy svg { animation: spin .8s linear infinite; }
-    @keyframes spin { to { transform: rotate(360deg); } }
+    .stockcard { padding: 18px; border-radius: 20px; background: var(--card); border: 1px solid var(--line); }
+    .stockcard h2 { margin-bottom: 6px; }
+    .stockcard .big { margin-top: 14px; text-decoration: none; }
+    .srcline { font-size: .8rem; color: var(--muted); margin: 12px 2px 0; }
 
     .actions { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 8px; }
     .act { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 4px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); text-decoration: none; color: var(--ink); font-size: .78rem; font-weight: 700; text-align: center; line-height: 1.2; min-height: 76px; }
@@ -185,16 +181,6 @@
     }
     .big svg { color: var(--turmeric); }
     .big:disabled { opacity: .6; }
-    .or { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: .85rem; margin: 16px 0; }
-    .or::before, .or::after { content: ""; flex: 1; height: 1px; background: var(--line); }
-    .codebox { display: flex; gap: 8px; }
-    .codebox input {
-      flex: 1; padding: 15px 16px; border-radius: 16px; border: 2px solid var(--line); background: var(--paper);
-      font: 700 1.1rem/1 ui-monospace, Menlo, monospace; letter-spacing: .08em; text-transform: uppercase; min-height: 56px;
-    }
-    .codebox input::placeholder { font: 500 1rem var(--body); letter-spacing: 0; text-transform: none; color: #a39684; }
-    .codebox input:focus { outline: none; border-color: var(--green); }
-    .go { border: 0; border-radius: 16px; background: var(--turmeric); color: var(--green); padding: 0 18px; font: 800 1.05rem var(--head); min-width: 64px; }
     .hint { font-size: .8rem; color: var(--muted); margin: 8px 2px 0; }
     .searchbox { position: relative; }
     .searchbox svg { position: absolute; left: 15px; top: 50%; margin-top: -11px; color: var(--muted); }
@@ -224,14 +210,9 @@
     .list { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 8px; }
     .shop-row { width: 100%; display: flex; align-items: center; gap: 12px; text-align: left; padding: 12px 14px; border-radius: 16px; border: 1.5px solid var(--line); background: var(--card); min-height: 64px; }
     .shop-row:hover { border-color: #d6c7aa; }
-    .shop-row.near { border-color: var(--green); background: #f2faf5; }
-    .shop-row .st { width: 12px; height: 12px; border-radius: 50%; background: var(--red-2); flex: none; }
-    .shop-row .st.on { background: var(--leaf); box-shadow: 0 0 0 4px var(--leaf-soft); }
     .shop-row .m { flex: 1; }
     .shop-row .nm { display: block; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .shop-row .sb { display: block; font-size: .8rem; color: var(--muted); }
-    .shop-row .km { font: 700 .85rem var(--head); color: var(--green); white-space: nowrap; }
-    .tag { display: inline-block; font-size: .7rem; font-weight: 700; background: var(--green); color: #fff; padding: 2px 7px; border-radius: 999px; margin-left: 6px; vertical-align: 1px; }
     .empty { text-align: center; color: var(--muted); font-size: .9rem; padding: 14px 6px; }
     .msg { font-size: .88rem; padding: 10px 12px; border-radius: 12px; background: var(--turmeric-soft); color: #5c4100; margin-top: 12px; }
 
@@ -240,18 +221,6 @@
     @media (max-width: 459px) { .mini { display: none; } }
     @media (min-width: 460px) { body.welcome h1 { padding-right: 120px; } }
 
-    .sample-bar {
-      position: sticky; top: 0; z-index: 40; text-align: center; padding: 9px 12px calc(9px); color: #1a1612;
-      font: 800 .92rem/1.25 var(--head); letter-spacing: .02em;
-      background: repeating-linear-gradient(135deg, #f5b301 0 18px, #ffd54a 18px 36px);
-      border-bottom: 3px solid #1a1612;
-    }
-    .sample-bar span { display: block; font: 500 .78rem/1.3 var(--body); letter-spacing: 0; }
-    .ribbon {
-      position: absolute; bottom: 34px; right: -48px; transform: rotate(-35deg); z-index: 8; width: 170px; text-align: center;
-      background: #1a1612; color: #ffd54a; font: 800 .8rem/1 var(--head); letter-spacing: .12em; padding: 7px 0;
-      box-shadow: 0 3px 8px rgba(0,0,0,.3);
-    }
     .hours { display: flex; gap: 10px; align-items: flex-start; margin-top: 14px; padding: 12px 14px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); font-size: .88rem; }
     .hours b { display: block; }
     .hours span { color: var(--muted); }
@@ -266,7 +235,6 @@
   </style>
 </head>
 <body class="welcome">
-  <div id="sampleBar" class="sample-bar hidden" role="note"><div data-t="sampleBar">SAMPLE DATA · NOT REAL SHOPS</div><span data-t="sampleBarSub">Demo only. Open/closed and stock here are made up.</span></div>
   <!-- Coloured top field -->
   <header class="field">
     <div class="wrap">
@@ -280,7 +248,7 @@
       <div class="headline">
         <div class="kicker"><span class="dot" aria-hidden="true"></span><span id="kicker">Ration shop status</span></div>
         <h1 id="headline">Is my ration shop open?</h1>
-        <p class="lede" id="lede">Find your shop once. Every time after, you'll see if it's open and what's in stock.</p>
+        <p class="lede" id="lede">Find your shop once. After that, it opens straight to its usual hours and a quick stock check by SMS.</p>
       </div>
       <svg class="mini" id="mini" viewBox="0 0 140 120" aria-hidden="true">
         <rect x="10" y="22" width="120" height="96" rx="8" fill="#f6e7c8"/>
@@ -298,20 +266,14 @@
   <main class="wrap">
     <!-- ===== Finder (first visit) ===== -->
     <section id="finder" class="finder hidden" aria-label="Find your shop">
-      <button id="nearBtn" class="big" type="button">
-        <svg class="i" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
-        <span data-t="near">Find shops near me</span>
-      </button>
-      <div id="geoMsg" class="msg hidden" role="status"></div>
-      <ul id="nearList" class="list" aria-label="Nearby shops"></ul>
-
-      <div class="or" data-t="or">or pick your place</div>
-
+      <!-- TODO: bring back "Find shops near me" once we have shop coordinates.
+           The 2017 open data has none, and there is no free reverse-geocoder to pick the district.
+           The old code is in git history (commit a824063). -->
       <div class="searchbox">
         <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-        <input id="q" type="search" autocomplete="off" enterkeyhint="search" data-tp="qPh" placeholder="Type village, area, taluk or shop code" aria-label="Search" />
+        <input id="q" type="search" autocomplete="off" enterkeyhint="search" data-tp="qPh" placeholder="District, taluk or shop code" aria-label="Search" />
       </div>
-      <p class="hint" data-t="codeHint">The shop code is on your smart card and the shop board, like 01PM001.</p>
+      <p class="hint" id="qHint" role="status"></p>
       <ul id="suggest" class="list hidden" aria-label="Search results"></ul>
 
       <div id="picker">
@@ -327,7 +289,6 @@
     <section id="shopView" class="hidden">
       <div class="stage">
         <div class="store" id="store">
-          <div id="ribbon" class="ribbon hidden" data-t="ribbon">SAMPLE</div>
           <div class="board">
             <small data-t="fps">FAIR PRICE SHOP · நியாய விலைக் கடை</small>
             <strong id="shopName">—</strong>
@@ -339,11 +300,12 @@
             <div class="door">
               <div class="drum" aria-hidden="true"></div>
               <div class="inside" id="inside" aria-hidden="true"></div>
+              <div class="askboard" data-t="askBoard">Stock not known. Ask by SMS.</div>
               <div class="shutter">
                 <div class="lock">
                   <svg class="i" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
                   <b data-t="shutterClosed">Shutter down</b>
-                  <span data-t="shutterSub">No billing at this shop right now</span>
+                  <span data-t="shutterSub">Outside official shop hours</span>
                 </div>
               </div>
             </div>
@@ -357,20 +319,17 @@
 
       <div class="hours" id="hoursBox">
         <svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-        <div><b id="hoursTitle">—</b><span id="hoursLine">—</span></div>
+        <div><b id="hoursTitle">—</b><span id="hoursLine">—</span><br><span data-t="hoursNote">Weekly offs and holidays aren't included.</span></div>
       </div>
+      <p class="srcline" data-t="listNote">Shop list: Govt. of Tamil Nadu open data (2017). Some shops may have changed.</p>
 
-      <div class="sec">
-        <h2 data-t="stockTitle">In stock today</h2>
-        <p class="sub" id="stockSub">—</p>
-        <div class="stock" id="stock"></div>
-        <div class="meta">
-          <span id="updated">—</span>
-          <button id="refreshBtn" class="chip-btn" type="button">
-            <svg class="i" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>
-            <span data-t="refresh">Refresh</span>
-          </button>
-        </div>
+      <div class="sec stockcard">
+        <h2 data-t="stockTitle">Stock details aren't published yet</h2>
+        <p class="sub" data-t="stockSub">Send one SMS to ask what your shop has.</p>
+        <a id="smsStockBig" class="big" href="#">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>
+          <span data-t="stockBtn">Check stock by SMS (PDS 101)</span>
+        </a>
       </div>
 
       <div class="sec">
@@ -385,7 +344,8 @@
     </section>
 
     <footer>
-      <p data-t="disclaimer">Namma Ration Kadai is a free, independent community tool. It shows public report data from tnpds.gov.in and is not affiliated with the Tamil Nadu Civil Supplies Department. Data may be delayed, so confirm before a long trip.</p>
+      <p data-t="disclaimer">Namma Ration Kadai is a free, independent community tool. It is not affiliated with the Tamil Nadu Civil Supplies Department.</p>
+      <p><span data-t="credit">Shop list:</span> Civil Supplies and Consumer Protection Commissionerate, Tamil Nadu, 2017, <a href="https://tn.data.gov.in/resource/pds-fair-price-shops-tamil-nadu" target="_blank" rel="noopener">PDS Fair Price Shops in Tamil Nadu</a>, Open Government Data Platform India, 06/12/2017. Published under <a href="https://tn.data.gov.in/Godl" target="_blank" rel="noopener">Government Open Data License - India</a>.</p>
     </footer>
   </main>
 
@@ -394,11 +354,10 @@
   <script>
   {
     // ---------- Config ----------
-    const DATA_URL = './data/shops.json';
-    const STALE_HOURS = 4;
-    const NEAR_KM = 5;              // show shops within this radius first
+    const INDEX_URL = './data/index.json';           // districts, taluks, counts
+    const districtUrl = slug => `./data/d/${slug}.json`; // shops, loaded one district at a time
     const SMS_NUMBER = '9980904040'; // TNPDS SMS service (confirm before launch)
-    const K_SHOP = 'savedRationShopId', K_LANG = 'kadaiLang';
+    const K_SHOP = 'savedRationShopId', K_DIST = 'savedRationDistrict', K_LANG = 'kadaiLang';
     // Official working hours (Civil Supplies dept). Minutes after midnight, IST.
     const CHENNAI_AREA = ['Chennai', 'Tiruvallur', 'Kancheepuram', 'Chengalpattu'];
     const HOURS = {
@@ -418,6 +377,8 @@
       ['Vellore','வேலூர்'],['Viluppuram','விழுப்புரம்'],['Virudhunagar','விருதுநகர்']
     ];
     const DIST_TA = Object.fromEntries(DISTRICTS);
+    // Districts created after the 2017 list: their shops are filed under the old district.
+    const MOVED = { Chengalpattu: 'Kancheepuram', Kallakurichi: 'Viluppuram', Mayiladuthurai: 'Nagapattinam', Ranipet: 'Vellore', Tenkasi: 'Tirunelveli', Tirupathur: 'Vellore' };
 
     const ITEMS = [
       { key: 'Rice', icon: '🍚', ta: 'அரிசி' },
@@ -430,119 +391,104 @@
 
     const T = {
       en: {
-        kickerWelcome: 'Ration shop status', welcome: 'Is my ration shop open?',
-        ledeWelcome: "Find your shop once. Every time after, you'll see if it's open and what's in stock.",
-        sampleBar: 'SAMPLE DATA · NOT REAL SHOPS', sampleBarSub: 'Demo only. Open/closed and stock here are made up.', ribbon: 'SAMPLE',
+        kickerWelcome: 'Ration shop finder', welcome: 'Is my ration shop open?',
+        ledeWelcome: 'Find your shop once. After that, it opens straight to its usual hours and a quick stock check by SMS.',
+        usual: 'Usually open now', usualLede: 'Live status not available. Check by SMS before you go.',
         afterHours: 'Closed · after hours', lunch: 'Closed · lunch break',
-        afterLede: (n) => `Ration shops are shut now. Opens ${n}.`, lunchLede: (n) => `Back at ${n}.`,
-        hoursTitle: 'Shop hours', today: 'today', tomorrow: 'tomorrow',
-        hoursOpenT: (e) => `Open until ${e}`, hoursClosedT: 'Outside shop hours',
-        open: 'Open now', closed: 'Closed now', openLede: 'The billing machine is working. Go ahead.', closedLede: 'No billing right now. Save yourself the trip.',
-        near: 'Find shops near me', locating: 'Finding your location…', or: 'or', codeLabel: 'Shop code', codePh: 'Enter shop code', go: 'Go',
-        codeHint: 'The shop code is on your smart card and the shop board, like 01PM001.',
-        codeNotFound: "We don't have that shop code yet. Check the code, or browse by taluk below.",
-        or: 'or pick your place', qPh: 'Type village, area, taluk or shop code', tn: 'Tamil Nadu',
+        afterLede: n => `Outside official shop hours. Usually opens ${n}.`, lunchLede: n => `Usually back at ${n}.`,
+        today: 'today', tomorrow: 'tomorrow',
+        hoursOpenT: e => `Official hours until ${e}`, hoursClosedT: 'Outside official shop hours',
+        hoursNote: "Weekly offs and holidays aren't included.",
+        qPh: 'District, taluk or shop code', tn: 'Tamil Nadu',
+        hintPick: 'Pick a district to search villages. A full shop code, like 15DB001PN, works anywhere.',
+        hintIn: d => `Also searching villages and shops in ${d}.`,
         stepDistrict: 'Tap your district', stepTaluk: 'Tap your taluk', stepArea: 'Tap your area', stepShop: 'Choose your shop',
-        shopsN: n => n === 1 ? '1 shop' : `${n} shops`, soon: 'Coming soon', soonMsg: d => `Shops in ${d} aren't added yet. Use the SMS check for now.`,
-        kDistrict: 'District', kTaluk: 'Taluk', kArea: 'Area', kShop: 'Shop', allAreas: 'All shops in this taluk',
-        noResults: 'No shops match.', nearest: 'Nearest', away: 'away',
-        geoDenied: 'Location is off. Allow location for this site, or type your shop code.',
-        geoFail: "Couldn't get your location. Type your shop code instead.",
-        geoNone: 'No shops with a known location near you yet. Type your shop code instead.',
-        geoUnsupported: "This browser can't share location. Type your shop code instead.",
+        shopsN: n => n === 1 ? '1 shop' : `${n.toLocaleString('en-IN')} shops`, soon: 'Not in the list',
+        soonMsg: d => `The 2017 list has no shops for ${d}.`,
+        movedTo: d => `Listed under ${d}`, movedMsg: (n, o) => `${n} was part of ${o} when this list was made in 2017. Look for your taluk here.`,
+        kDistrict: 'District', kTaluk: 'Taluk', kArea: 'Area', allAreas: 'All shops in this taluk', notListed: 'Taluk not listed',
+        loading: 'Loading shops…', noResults: 'No shops match.', codeNotFound: "That shop code isn't in the 2017 list.",
         fps: 'FAIR PRICE SHOP · நியாய விலைக் கடை',
-        shutterClosed: 'Shutter down', shutterSub: 'No billing at this shop right now',
-        stockTitle: 'In stock today', stockOf: (n, t) => `${n} of ${t} items available`, stockClosed: 'Last known stock (shop is closed)',
-        yes: 'Available', no: 'Not available',
-        updated: 'Updated', ago: 'ago', justNow: 'just now', min: 'min', hr: 'hr', day: 'days',
-        refresh: 'Refresh', refreshed: 'Up to date',
+        shutterClosed: 'Shutter down', shutterSub: 'Outside official shop hours', askBoard: 'Stock not known. Ask by SMS.',
+        stockTitle: "Stock details aren't published yet", stockSub: 'Send one SMS to ask what your shop has.', stockBtn: 'Check stock by SMS (PDS 101)',
+        listNote: 'Shop list: Govt. of Tamil Nadu open data (2017). Some shops may have changed.', credit: 'Shop list:',
         smsStatus: 'SMS open?', smsStock: 'SMS stock', share: 'Share', change: 'Change shop', copied: 'Link copied',
         smsNote: 'SMS works only from the mobile number linked to your family card.', portal: 'Official TNPDS site ↗',
-        staleT: 'This may be out of date', staleB: 'Last update was over 4 hours ago. Check by SMS before you go.',
-        demoT: 'Preview data', demoB: 'These shops are examples until the live data feed is switched on.',
-        errT: "Couldn't load shop data", errB: 'Check your connection, or use the SMS buttons.',
-        disclaimer: 'Namma Ration Kadai is a free, independent community tool. It shows public report data from tnpds.gov.in and is not affiliated with the Tamil Nadu Civil Supplies Department. Data may be delayed, so confirm before a long trip.',
-        shareText: (s, o) => `${s.name} (${s.id}) is ${o ? 'OPEN' : 'CLOSED'} right now. Check yours:`
+        errLoad: "Couldn't load the shop list. Check your connection and try again.", retry: 'Try again',
+        disclaimer: 'Namma Ration Kadai is a free, independent community tool. It is not affiliated with the Tamil Nadu Civil Supplies Department.',
+        shareText: s => `${s.name} (${s.id}) ration shop: usual hours and stock check by SMS.`
       },
       ta: {
-        kickerWelcome: 'ரேஷன் கடை நிலை', welcome: 'என் ரேஷன் கடை திறந்திருக்கா?',
-        ledeWelcome: 'ஒரு முறை உங்கள் கடையைத் தேர்ந்தெடுங்கள். பிறகு எப்போதும் திறந்திருக்கா, என்ன இருப்பு என்று உடனே தெரியும்.',
-        sampleBar: 'மாதிரித் தகவல் · உண்மைக் கடைகள் அல்ல', sampleBarSub: 'டெமோ மட்டும். நிலையும் இருப்பும் கற்பனை.', ribbon: 'மாதிரி',
+        kickerWelcome: 'ரேஷன் கடை தேடல்', welcome: 'என் ரேஷன் கடை திறந்திருக்கா?',
+        ledeWelcome: 'ஒரு முறை உங்கள் கடையைத் தேர்ந்தெடுங்கள். பிறகு அதன் வழக்கமான நேரமும் SMS இருப்புச் சரிபார்ப்பும் உடனே திறக்கும்.',
+        usual: 'வழக்கமாக இப்போது திறந்திருக்கும்', usualLede: 'நேரடி நிலை கிடைக்கவில்லை. செல்லும் முன் SMS மூலம் சரிபார்க்கவும்.',
         afterHours: 'மூடியுள்ளது · நேரம் முடிந்தது', lunch: 'மூடியுள்ளது · மதிய இடைவேளை',
-        afterLede: (n) => `இப்போது ரேஷன் கடைகள் மூடியுள்ளன. ${n} திறக்கும்.`, lunchLede: (n) => `${n} மீண்டும் திறக்கும்.`,
-        hoursTitle: 'கடை நேரம்', today: 'இன்று', tomorrow: 'நாளை',
-        hoursOpenT: (e) => `${e} வரை திறந்திருக்கும்`, hoursClosedT: 'கடை நேரம் இல்லை',
-        open: 'இப்போது திறந்துள்ளது', closed: 'இப்போது மூடியுள்ளது', openLede: 'பில்லிங் இயந்திரம் இயங்குகிறது. செல்லலாம்.', closedLede: 'இப்போது பில்லிங் இல்லை. வீண் அலைச்சல் வேண்டாம்.',
-        near: 'அருகிலுள்ள கடைகள்', locating: 'உங்கள் இருப்பிடம் தேடப்படுகிறது…', or: 'அல்லது', codeLabel: 'கடை குறியீடு', codePh: 'கடை குறியீட்டை உள்ளிடவும்', go: 'செல்',
-        codeHint: 'குறியீடு உங்கள் ஸ்மார்ட் கார்டிலும் கடை பலகையிலும் இருக்கும், எ.கா. 01PM001.',
-        codeNotFound: 'இந்தக் குறியீடு இன்னும் எங்களிடம் இல்லை. சரிபார்க்கவும், அல்லது கீழே வட்டம் வாரியாகத் தேடவும்.',
-        or: 'அல்லது உங்கள் ஊரைத் தேர்ந்தெடுங்கள்', qPh: 'ஊர், பகுதி, வட்டம் அல்லது கடை குறியீடு', tn: 'தமிழ்நாடு',
+        afterLede: n => `இது அதிகாரப்பூர்வ கடை நேரம் அல்ல. வழக்கமாக ${n} திறக்கும்.`, lunchLede: n => `வழக்கமாக ${n} மீண்டும் திறக்கும்.`,
+        today: 'இன்று', tomorrow: 'நாளை',
+        hoursOpenT: e => `அதிகாரப்பூர்வ நேரம் ${e} வரை`, hoursClosedT: 'அதிகாரப்பூர்வ கடை நேரம் இல்லை',
+        hoursNote: 'வார விடுமுறைகளும் அரசு விடுமுறைகளும் சேர்க்கப்படவில்லை.',
+        qPh: 'மாவட்டம், வட்டம் அல்லது கடை குறியீடு', tn: 'தமிழ்நாடு',
+        hintPick: 'ஊர்களைத் தேட முதலில் மாவட்டத்தைத் தேர்ந்தெடுங்கள். முழு கடை குறியீட்டை (எ.கா. 15DB001PN) எப்போதும் தேடலாம்.',
+        hintIn: d => `${d} மாவட்டத்தின் ஊர்களும் கடைகளும் தேடப்படும்.`,
         stepDistrict: 'உங்கள் மாவட்டத்தைத் தொடவும்', stepTaluk: 'உங்கள் வட்டத்தைத் தொடவும்', stepArea: 'உங்கள் பகுதியைத் தொடவும்', stepShop: 'உங்கள் கடையைத் தேர்ந்தெடுங்கள்',
-        shopsN: n => `${n} கடைகள்`, soon: 'விரைவில்', soonMsg: d => `${d} கடைகள் இன்னும் சேர்க்கப்படவில்லை. இப்போதைக்கு SMS மூலம் சரிபார்க்கவும்.`,
-        kDistrict: 'மாவட்டம்', kTaluk: 'வட்டம்', kArea: 'பகுதி', kShop: 'கடை', allAreas: 'இந்த வட்டத்தின் எல்லா கடைகளும்',
-        searchPh: 'கடை பெயர் அல்லது பகுதி', all: 'அனைத்தும்',
-        noResults: 'கடை எதுவும் இல்லை.', nearest: 'அருகில்', away: 'தொலைவில்',
-        geoDenied: 'இருப்பிட அனுமதி இல்லை. அனுமதி கொடுக்கவும், அல்லது கடை குறியீட்டை உள்ளிடவும்.',
-        geoFail: 'இருப்பிடம் கிடைக்கவில்லை. கடை குறியீட்டை உள்ளிடவும்.',
-        geoNone: 'உங்கள் அருகில் இருப்பிடம் தெரிந்த கடை இன்னும் இல்லை. கடை குறியீட்டை உள்ளிடவும்.',
-        geoUnsupported: 'இந்த உலாவி இருப்பிடம் தராது. கடை குறியீட்டை உள்ளிடவும்.',
+        shopsN: n => `${n.toLocaleString('en-IN')} கடைகள்`, soon: 'பட்டியலில் இல்லை',
+        soonMsg: d => `2017 பட்டியலில் ${d} கடைகள் இல்லை.`,
+        movedTo: d => `${d} பட்டியலில் உள்ளது`, movedMsg: (n, o) => `2017 இல் இந்தப் பட்டியல் தயாரானபோது ${n}, ${o} மாவட்டத்தில் இருந்தது. உங்கள் வட்டத்தை இங்கே தேடுங்கள்.`,
+        kDistrict: 'மாவட்டம்', kTaluk: 'வட்டம்', kArea: 'பகுதி', allAreas: 'இந்த வட்டத்தின் எல்லா கடைகளும்', notListed: 'வட்டம் குறிப்பிடப்படவில்லை',
+        loading: 'கடைகள் ஏற்றப்படுகின்றன…', noResults: 'கடை எதுவும் இல்லை.', codeNotFound: 'இந்தக் குறியீடு 2017 பட்டியலில் இல்லை.',
         fps: 'நியாய விலைக் கடை · FAIR PRICE SHOP',
-        shutterClosed: 'ஷட்டர் மூடியுள்ளது', shutterSub: 'இப்போது இந்தக் கடையில் பில்லிங் இல்லை',
-        stockTitle: 'இன்றைய இருப்பு', stockOf: (n, t) => `${t} பொருட்களில் ${n} உள்ளன`, stockClosed: 'கடைசியாகத் தெரிந்த இருப்பு (கடை மூடியுள்ளது)',
-        yes: 'இருப்பு உள்ளது', no: 'இருப்பு இல்லை',
-        updated: 'புதுப்பிப்பு', ago: 'முன்', justNow: 'இப்போது', min: 'நிமி', hr: 'மணி', day: 'நாள்',
-        refresh: 'புதுப்பி', refreshed: 'புதுப்பிக்கப்பட்டது',
+        shutterClosed: 'ஷட்டர் மூடியுள்ளது', shutterSub: 'அதிகாரப்பூர்வ கடை நேரம் இல்லை', askBoard: 'இருப்பு தெரியவில்லை. SMS மூலம் கேளுங்கள்.',
+        stockTitle: 'இருப்பு விவரங்கள் இன்னும் வெளியிடப்படவில்லை', stockSub: 'உங்கள் கடையில் என்ன உள்ளது என்று ஒரு SMS அனுப்பிக் கேளுங்கள்.', stockBtn: 'SMS மூலம் இருப்பு அறிய (PDS 101)',
+        listNote: 'கடைப் பட்டியல்: தமிழ்நாடு அரசின் திறந்த தரவு (2017). சில கடைகள் மாறியிருக்கலாம்.', credit: 'கடைப் பட்டியல்:',
         smsStatus: 'SMS நிலை', smsStock: 'SMS இருப்பு', share: 'பகிர்', change: 'கடை மாற்று', copied: 'இணைப்பு நகலெடுக்கப்பட்டது',
         smsNote: 'குடும்ப அட்டையுடன் இணைந்த மொபைல் எண்ணிலிருந்து மட்டுமே SMS வேலை செய்யும்.', portal: 'அதிகாரப்பூர்வ TNPDS தளம் ↗',
-        staleT: 'தகவல் பழையதாக இருக்கலாம்', staleB: 'கடைசி புதுப்பிப்பு 4 மணி நேரத்துக்கு முன். செல்லும் முன் SMS மூலம் சரிபார்க்கவும்.',
-        demoT: 'மாதிரித் தகவல்', demoB: 'நேரடித் தகவல் இணைக்கப்படும் வரை இவை எடுத்துக்காட்டுக் கடைகள்.',
-        errT: 'கடை தகவல் ஏற்றப்படவில்லை', errB: 'இணைப்பைச் சரிபார்க்கவும், அல்லது SMS பொத்தானைப் பயன்படுத்தவும்.',
-        disclaimer: 'நம்ம ரேஷன் கடை ஒரு இலவச, சுயாதீன சமூகக் கருவி. tnpds.gov.in இல் உள்ள பொதுத் தகவலைக் காட்டுகிறது. தமிழ்நாடு உணவுப் பொருள் வழங்கல் துறையுடன் தொடர்பு இல்லை. தகவல் தாமதமாகலாம்.',
-        shareText: (s, o) => `${s.name} (${s.id}) இப்போது ${o ? 'திறந்துள்ளது' : 'மூடியுள்ளது'}. உங்கள் கடையைப் பாருங்கள்:`
+        errLoad: 'கடைப் பட்டியலை ஏற்ற முடியவில்லை. இணைப்பைச் சரிபார்த்து மீண்டும் முயலவும்.', retry: 'மீண்டும் முயல்க',
+        disclaimer: 'நம்ம ரேஷன் கடை ஒரு இலவச, சுயாதீன சமூகக் கருவி. தமிழ்நாடு உணவுப் பொருள் வழங்கல் துறையுடன் தொடர்பு இல்லை.',
+        shareText: s => `${s.name} (${s.id}) ரேஷன் கடை: வழக்கமான நேரமும் SMS இருப்புச் சரிபார்ப்பும்.`
       }
     };
-
-    // Used only if data/shops.json can't be fetched (e.g. opening the file directly).
-    const FALLBACK = { demo: true, lastUpdated: new Date().toISOString(), shops: [
-      { id: '01PM001', district: 'Tiruvallur', taluk: 'Poonamallee', name: 'Chembarambakkam FPS - 1', area: 'Chembarambakkam', lat: 13.0296, lng: 80.0594, isOpen: true,
-        items: { 'Rice': true, 'Sugar': true, 'Toor Dal': false, 'Palmolein Oil': true, 'Wheat': false, 'Kerosene': false } }
-    ] };
 
     // ---------- State & helpers ----------
     const $ = id => document.getElementById(id);
     let lang = 'en';
     try { lang = localStorage.getItem(K_LANG) || ((navigator.language || '').startsWith('ta') ? 'ta' : 'en'); } catch (_) {}
     const store = { get: k => { try { return localStorage.getItem(k); } catch (_) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (_) {} } };
-    let data = null, loadError = false, current = null, lastPos = null;
+    let index = null, current = null;
     const t = k => T[lang][k] ?? T.en[k] ?? k;
     const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
     const uniq = a => [...new Set(a.filter(Boolean))].sort();
     const norm = s => (s || '').toString().toUpperCase().replace(/[^A-Z0-9]/g, '');
 
-    async function load() {
-      try {
-        const r = await fetch(DATA_URL + '?t=' + Date.now(), { cache: 'no-store' });
-        if (!r.ok) throw new Error(r.status);
-        const j = await r.json();
-        if (!j || !Array.isArray(j.shops) || !j.shops.length) throw new Error('empty');
-        data = j; loadError = false;
-      } catch (e) {
-        if (!data) { data = FALLBACK; loadError = true; }
+    async function getJson(url) {
+      const r = await fetch(url, { cache: 'no-cache' });
+      if (!r.ok) throw new Error(r.status);
+      return r.json();
+    }
+    async function loadIndex() {
+      const j = await getJson(INDEX_URL);
+      if (!j || !Array.isArray(j.districts) || !j.districts.length) throw new Error('empty');
+      index = j;
+    }
+    const byName = n => index && index.districts.find(d => d.name === n);
+    const bySlug = s => index && index.districts.find(d => d.slug === s);
+    const shopsIn = {};   // district name -> its shops, once loaded
+    const pending = {};
+    function loadDistrict(d) {
+      if (shopsIn[d.name]) return Promise.resolve(shopsIn[d.name]);
+      return pending[d.name] ||= getJson(districtUrl(d.slug))
+        .then(list => shopsIn[d.name] = list.map(s => ({ ...s, district: d.name })))
+        .finally(() => { delete pending[d.name]; });
+    }
+    // Districts that use this shop code's first characters.
+    const districtsForCode = code => index.districts.filter(d => d.codePrefixes.some(p => code.startsWith(p)));
+    async function findByCode(code, first) {
+      const c = norm(code);
+      const tryIn = [...new Set([first, ...districtsForCode(c)].filter(Boolean))];
+      for (const d of tryIn) {
+        const s = (await loadDistrict(d)).find(x => norm(x.id) === c);
+        if (s) return s;
       }
-    }
-    const updatedAt = () => { const d = new Date(data.lastUpdated); return isNaN(d) ? null : d; };
-    function ago(d) {
-      const m = Math.max(0, Math.round((Date.now() - d) / 60000));
-      if (m < 1) return t('justNow');
-      if (m < 60) return `${m} ${t('min')} ${t('ago')}`;
-      if (m < 1440) return `${Math.floor(m / 60)} ${t('hr')} ${t('ago')}`;
-      return `${Math.floor(m / 1440)} ${t('day')} ${t('ago')}`;
-    }
-    function km(a, b) {
-      const R = 6371, r = x => x * Math.PI / 180;
-      const dLat = r(b.lat - a.lat), dLng = r(b.lng - a.lng);
-      const h = Math.sin(dLat / 2) ** 2 + Math.cos(r(a.lat)) * Math.cos(r(b.lat)) * Math.sin(dLng / 2) ** 2;
-      return 2 * R * Math.asin(Math.sqrt(h));
+      return null;
     }
     function istNow() { const n = new Date(); return new Date(n.getTime() + (n.getTimezoneOffset() + 330) * 60000); }
     function clock(m) {
@@ -558,7 +504,6 @@
       if (later && m >= slots[0][1]) return { slots, phase: 'lunch', next: `${clock(later[0])}` };
       return { slots, phase: 'after', next: `${clock(slots[0][0])} ${m < slots[0][0] ? t('today') : t('tomorrow')}` };
     }
-    const fmtDist = d => d < 1 ? `${Math.round(d * 1000 / 10) * 10} m` : `${d.toFixed(1)} km`;
     function toast(msg) { const e = $('toast'); e.textContent = msg; e.classList.add('show'); clearTimeout(toast.h); toast.h = setTimeout(() => e.classList.remove('show'), 1800); }
     function msg(id, text) { const e = $(id); e.textContent = text || ''; e.classList.toggle('hidden', !text); }
 
@@ -568,40 +513,25 @@
       document.querySelectorAll('[data-tp]').forEach(e => { e.placeholder = t(e.dataset.tp); });
       document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
       $('brandName').innerHTML = lang === 'ta' ? 'நம்ம <b>ரேஷன் கடை</b>' : 'Namma <b>Ration Kadai</b>';
-      if (data) $('sampleBar').classList.toggle('hidden', !data.demo);
-    }
-
-    function setBanner() {
-      const b = $('banner');
-      let kind = null;
-      if (loadError) kind = 'err'; else if (data.demo) kind = null;
-      else { const d = updatedAt(); if (d && Date.now() - d > STALE_HOURS * 36e5) kind = 'stale'; }
-      if (!kind) { b.classList.add('hidden'); return; }
-      const [ti, bo] = { err: ['errT', 'errB'], demo: ['demoT', 'demoB'], stale: ['staleT', 'staleB'] }[kind];
-      b.className = 'banner' + (kind === 'err' ? ' error' : '');
-      b.innerHTML = '<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>';
-      const box = el('div'); box.append(el('b', null, t(ti)), document.createTextNode(t(bo)));
-      b.append(box);
+      renderHint();
     }
 
     // ---------- Shop rows ----------
-    function shopRow(s, opts = {}) {
+    function shopRow(s) {
       const li = el('li');
-      const b = el('button', 'shop-row' + (opts.near ? ' near' : ''));
+      const b = el('button', 'shop-row');
       b.type = 'button';
-      const st = el('span', 'st' + (s.isOpen && hoursState(s).phase === 'open' ? ' on' : ''));
       const m = el('span', 'm');
-      const nm = el('span', 'nm', s.name);
-      if (opts.near) nm.append(el('span', 'tag', t('nearest')));
-      m.append(nm, el('span', 'sb', [s.id, s.area || s.taluk].filter(Boolean).join(' · ')));
-      b.append(st, m);
-      if (opts.dist != null) b.append(el('span', 'km', fmtDist(opts.dist)));
+      m.append(el('span', 'nm', s.name), el('span', 'sb', [s.id, s.area || talukName(s.taluk)].filter(Boolean).join(' · ')));
+      b.append(m);
       b.onclick = () => choose(s);
       li.append(b);
       return li;
     }
+    function remember(s) { store.set(K_SHOP, s.id); store.set(K_DIST, byName(s.district).slug); }
     function choose(s) {
-      store.set(K_SHOP, s.id);
+      remember(s);
+      $('q').value = ''; renderSuggest();
       showShop(s);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -617,11 +547,10 @@
       $('shopView').classList.add('hidden');
       $('finder').classList.remove('hidden');
       renderPick();
-      if (lastPos) renderNear(lastPos); else autoLocate();
     }
     let pick = { district: '', taluk: '', area: '' };
-    const count = f => data.shops.filter(f).length;
     const dName = d => lang === 'ta' && DIST_TA[d] ? DIST_TA[d] : d;
+    const talukName = n => n === 'Not listed' ? t('notListed') : n;
     const dSub = d => lang === 'ta' ? d : (DIST_TA[d] || '');
     function chip(title, sub, extra, onTap, soon) {
       const b = el('button', 'chip' + (soon ? ' soon' : '')); b.type = 'button';
@@ -630,152 +559,152 @@
       if (extra) b.append(el('em', null, extra));
       b.onclick = onTap; return b;
     }
-    function setPick(p) { pick = { district: '', taluk: '', area: '', ...p }; msg('pickMsg', ''); renderPick(); $('picker').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
-    function renderPick() {
-      const { district: d, taluk: tk, area: ar } = pick;
+    const tally = (list, key) => { const m = new Map(); list.forEach(s => m.set(s[key], (m.get(s[key]) || 0) + 1)); return m; };
+    function showLoadError(retry) {
+      msg('pickMsg', t('errLoad'));
+      const b = el('button', 'chip-btn', t('retry')); b.type = 'button'; b.style.marginTop = '10px';
+      b.onclick = retry; $('pickMsg').append(el('br'), b);
+    }
+    function setPick(p, note) {
+      pick = { district: '', taluk: '', area: '', ...p }; msg('pickMsg', note || '');
+      renderPick(); $('picker').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    function openDistrict(n) {
+      if (byName(n)) return setPick({ district: n });
+      const old = MOVED[n];
+      if (old && byName(old)) return setPick({ district: old }, t('movedMsg')(dName(n), dName(old)));
+      setPick({}, t('soonMsg')(dName(n)));
+    }
+    function renderHint() {
+      const loaded = index && pick.district && shopsIn[pick.district];
+      $('qHint').textContent = loaded ? t('hintIn')(dName(pick.district)) : t('hintPick');
+    }
+    async function renderPick() {
+      const mine = pick, { district: d, taluk: tk, area: ar } = pick;
+      renderHint();
       // breadcrumbs
       const cr = $('crumbs'); cr.replaceChildren();
       const crumb = (label, p) => { const b = el('button', null, label); b.type = 'button'; b.onclick = () => setPick(p); cr.append(b); };
       crumb(t('tn'), {});
       if (d) { cr.append(el('i', null, '›')); crumb(dName(d), { district: d }); }
-      if (tk) { cr.append(el('i', null, '›')); crumb(tk, { district: d, taluk: tk }); }
+      if (tk) { cr.append(el('i', null, '›')); crumb(talukName(tk), { district: d, taluk: tk }); }
       if (ar) { cr.append(el('i', null, '›')); crumb(ar === '*' ? t('allAreas') : ar, { district: d, taluk: tk, area: ar }); }
 
       const chips = $('chips'), list = $('pickList');
       chips.replaceChildren(); list.replaceChildren();
-      const inD = s => s.district === d, inT = s => inD(s) && s.taluk === tk;
+      if (!index) { $('stepTitle').textContent = ''; showLoadError(boot); return; }
 
       if (!d) {
         $('stepTitle').textContent = t('stepDistrict');
-        const names = uniq([...DISTRICTS.map(x => x[0]), ...data.shops.map(s => s.district)]);
+        const names = uniq([...DISTRICTS.map(x => x[0]), ...index.districts.map(x => x.name)]);
         names.sort((a, b) => dName(a).localeCompare(dName(b), lang));
         names.forEach(n => {
-          const c = count(s => s.district === n);
-          chips.append(chip(dName(n), dSub(n), c ? t('shopsN')(c) : t('soon'),
-            () => c ? setPick({ district: n }) : msg('pickMsg', t('soonMsg')(dName(n))), !c));
+          const x = byName(n), old = MOVED[n];
+          const extra = x ? t('shopsN')(x.count) : old ? t('movedTo')(dName(old)) : t('soon');
+          chips.append(chip(dName(n), dSub(n), extra, () => openDistrict(n), !x));
         });
         return;
       }
+      $('stepTitle').textContent = t('loading');
+      let all;
+      try { all = await loadDistrict(byName(d)); }
+      catch (_) { if (pick === mine) { $('stepTitle').textContent = ''; showLoadError(() => setPick(mine)); } return; }
+      if (pick !== mine) return;             // they tapped something else while it loaded
+      chips.replaceChildren(); list.replaceChildren();
+      renderHint();
+
       if (!tk) {
         $('stepTitle').textContent = t('stepTaluk');
-        uniq(data.shops.filter(inD).map(s => s.taluk)).forEach(n =>
-          chips.append(chip(n, null, t('shopsN')(count(s => inD(s) && s.taluk === n)), () => setPick({ district: d, taluk: n }))));
+        byName(d).taluks.forEach(x =>
+          chips.append(chip(talukName(x.name), null, t('shopsN')(x.count), () => setPick({ district: d, taluk: x.name }))));
         return;
       }
-      const areas = uniq(data.shops.filter(inT).map(s => s.area));
-      const showShops = ar || areas.length < 2 || count(inT) <= 6;
-      if (!showShops) {
+      const inT = all.filter(s => s.taluk === tk);
+      const areas = tally(inT, 'area'); areas.delete('');
+      if (!ar && areas.size > 1 && inT.length > 6) {
         $('stepTitle').textContent = t('stepArea');
-        areas.forEach(n => chips.append(chip(n, null, t('shopsN')(count(s => inT(s) && s.area === n)), () => setPick({ district: d, taluk: tk, area: n }))));
-        chips.append(chip(t('allAreas'), null, t('shopsN')(count(inT)), () => setPick({ district: d, taluk: tk, area: '*' })));
+        areas.forEach((c, n) => chips.append(chip(n, null, t('shopsN')(c), () => setPick({ district: d, taluk: tk, area: n }))));
+        chips.append(chip(t('allAreas'), null, t('shopsN')(inT.length), () => setPick({ district: d, taluk: tk, area: '*' })));
         return;
       }
       $('stepTitle').textContent = t('stepShop');
-      data.shops.filter(s => inT(s) && (!ar || ar === '*' || s.area === ar)).forEach(s => list.append(shopRow(s)));
+      list.append(...inT.filter(s => !ar || ar === '*' || s.area === ar).map(shopRow));
     }
+
+    let searchRun = 0;
     function renderSuggest() {
+      const run = ++searchRun;
       const raw = $('q').value.trim(), q = raw.toLowerCase(), code = norm(raw), ul = $('suggest');
       ul.replaceChildren();
-      if (q.length < 2) { ul.classList.add('hidden'); $('picker').classList.remove('hidden'); return; }
+      if (q.length < 2 || !index) { ul.classList.add('hidden'); $('picker').classList.remove('hidden'); return; }
       ul.classList.remove('hidden'); $('picker').classList.add('hidden');
       const has = v => (v || '').toLowerCase().includes(q);
       const out = [];
-      const row = (kind, title, sub, onTap) => {
+      const row = (kind, title, sub, go) => {
         const li = el('li'), b = el('button', 'shop-row'); b.type = 'button';
         const m = el('span', 'm'); m.append(el('span', 'nm', title)); if (sub) m.append(el('span', 'sb', sub));
-        b.append(m, el('span', 'kind', kind)); b.onclick = onTap; li.append(b); out.push(li);
+        b.append(m, el('span', 'kind', kind)); b.onclick = () => { $('q').value = ''; renderSuggest(); go(); }; li.append(b); out.push(li);
       };
-      data.shops.filter(s => norm(s.id) === code).forEach(s => out.push(shopRow(s)));
-      uniq([...DISTRICTS.map(x => x[0]), ...data.shops.map(s => s.district)]).filter(n => has(n) || has(DIST_TA[n])).slice(0, 4)
-        .forEach(n => row(t('kDistrict'), dName(n), dSub(n), () => { $('q').value = ''; renderSuggest(); count(s => s.district === n) ? setPick({ district: n }) : (setPick({}), msg('pickMsg', t('soonMsg')(dName(n)))); }));
-      const seenT = new Set(), seenA = new Set();
-      data.shops.forEach(s => {
-        const tk = s.district + '|' + s.taluk, ak = tk + '|' + s.area;
-        if (has(s.taluk) && !seenT.has(tk) && seenT.size < 4) { seenT.add(tk); row(t('kTaluk'), s.taluk, dName(s.district), () => { $('q').value = ''; renderSuggest(); setPick({ district: s.district, taluk: s.taluk }); }); }
-        if (s.area && has(s.area) && !seenA.has(ak) && seenA.size < 5) { seenA.add(ak); row(t('kArea'), s.area, `${s.taluk} · ${dName(s.district)}`, () => { $('q').value = ''; renderSuggest(); setPick({ district: s.district, taluk: s.taluk, area: s.area }); }); }
+      // District and taluk names come from the index, so they match at once.
+      uniq([...DISTRICTS.map(x => x[0]), ...index.districts.map(x => x.name)]).filter(n => has(n) || has(DIST_TA[n])).slice(0, 4)
+        .forEach(n => row(t('kDistrict'), dName(n), dSub(n), () => openDistrict(n)));
+      index.districts.flatMap(d => d.taluks.filter(x => x.name !== 'Not listed' && has(x.name)).map(x => [d.name, x.name])).slice(0, 6)
+        .forEach(([d, tk]) => row(t('kTaluk'), tk, dName(d), () => setPick({ district: d, taluk: tk })));
+      // Villages and shop names only within the district that's already open.
+      const local = (pick.district && shopsIn[pick.district]) || [];
+      const seen = new Set();
+      local.forEach(s => {
+        const k = s.taluk + '|' + s.area;
+        if (seen.size < 6 && s.area && has(s.area) && !seen.has(k)) {
+          seen.add(k); row(t('kArea'), s.area, `${talukName(s.taluk)} · ${dName(s.district)}`, () => setPick({ district: s.district, taluk: s.taluk, area: s.area }));
+        }
       });
-      data.shops.filter(s => norm(s.id) !== code && (has(s.name) || has(s.id))).slice(0, 8).forEach(s => out.push(shopRow(s)));
-      if (!out.length) out.push(el('li', 'empty', t('noResults')));
+      local.filter(s => norm(s.id) !== code && (has(s.name) || has(s.id))).slice(0, 8).forEach(s => out.push(shopRow(s)));
       ul.append(...out);
-    }
-    async function autoLocate() {
-      try {
-        if (!navigator.permissions) return;
-        const st = await navigator.permissions.query({ name: 'geolocation' });
-        if (st.state === 'granted') locate();
-      } catch (_) {}
-    }
-    function renderNear(pos) {
-      const withLoc = data.shops.filter(s => typeof s.lat === 'number' && typeof s.lng === 'number')
-        .map(s => ({ s, d: km(pos, s) })).sort((a, b) => a.d - b.d);
-      const close = withLoc.filter(x => x.d <= NEAR_KM).slice(0, 5);
-      const ul = $('nearList'); ul.replaceChildren();
-      if (!close.length) { msg('geoMsg', t('geoNone')); return; }
-      msg('geoMsg', '');
-      close.forEach((x, i) => ul.append(shopRow(x.s, { dist: x.d, near: i === 0 })));
-    }
-    function locate() {
-      const btn = $('nearBtn');
-      if (!('geolocation' in navigator)) { msg('geoMsg', t('geoUnsupported')); return; }
-      btn.disabled = true; btn.querySelector('span').textContent = t('locating');
-      navigator.geolocation.getCurrentPosition(p => {
-        btn.disabled = false; btn.querySelector('span').textContent = t('near');
-        lastPos = { lat: p.coords.latitude, lng: p.coords.longitude };
-        renderNear(lastPos);
-      }, err => {
-        btn.disabled = false; btn.querySelector('span').textContent = t('near');
-        msg('geoMsg', err.code === 1 ? t('geoDenied') : t('geoFail'));
-        $('q').focus();
-      }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 300000 });
+
+      // A full shop code finds its own district.
+      if (/^\d{2}[A-Z]+\d/.test(code) && code.length >= 7 && districtsForCode(code).length) {
+        const wait = el('li', 'empty', t('loading')); ul.prepend(wait);
+        setTimeout(async () => {
+          if (run !== searchRun) return;
+          let s = null, failed = false;
+          try { s = await findByCode(code); } catch (_) { failed = true; }
+          if (run !== searchRun) return;
+          if (s) wait.replaceWith(shopRow(s));
+          else wait.textContent = failed ? t('errLoad') : t('codeNotFound');
+        }, 300);
+      } else if (!out.length) ul.append(el('li', 'empty', /\d/.test(code) ? t('codeNotFound') : `${t('noResults')} ${local.length ? '' : t('hintPick')}`));
     }
 
     // ---------- Shop view ----------
     function showShop(s, animate = true) {
       current = s;
       const hs = hoursState(s);
-      const open = !!s.isOpen && hs.phase === 'open';
-      document.body.className = open ? 'open' : 'closed';
+      const usual = hs.phase === 'open';   // official hours only; we never know the live status
+      document.body.className = usual ? 'usual' : 'closed';
       $('finder').classList.add('hidden');
       $('shopView').classList.remove('hidden');
       $('mini').classList.add('hidden');
 
-      $('kicker').textContent = uniq([s.area, s.taluk]).join(' · ') || t('kickerWelcome');
-      $('headline').textContent = open ? t('open') : hs.phase === 'after' ? t('afterHours') : hs.phase === 'lunch' ? t('lunch') : t('closed');
-      $('lede').textContent = open ? t('openLede') : hs.phase === 'after' ? t('afterLede')(hs.next) : hs.phase === 'lunch' ? t('lunchLede')(hs.next) : t('closedLede');
+      $('kicker').textContent = [...new Set([s.area, talukName(s.taluk)].filter(Boolean))].join(' · ') || t('kickerWelcome');
+      $('headline').textContent = usual ? t('usual') : hs.phase === 'lunch' ? t('lunch') : t('afterHours');
+      $('lede').textContent = usual ? t('usualLede') : hs.phase === 'lunch' ? t('lunchLede')(hs.next) : t('afterLede')(hs.next);
       $('hoursTitle').textContent = hs.phase === 'open' ? t('hoursOpenT')(hs.end) : t('hoursClosedT');
       $('hoursLine').textContent = hs.slots.map(([a, b]) => `${clock(a)} – ${clock(b)}`).join(' · ');
-      $('ribbon').classList.toggle('hidden', !data.demo);
       $('shopName').textContent = s.name;
       $('shopCode').textContent = s.id;
 
-      const items = ITEMS.map(i => ({ ...i, ok: !!(s.items && s.items[i.key]) }));
-      Object.keys(s.items || {}).filter(k => !ITEMS.some(i => i.key === k)).forEach(k => items.push({ key: k, icon: '📦', ta: k, ok: !!s.items[k] }));
-      const n = items.filter(i => i.ok).length;
-      const label = i => lang === 'ta' ? i.ta : i.key;
-
+      // Shelf goods are decoration, not stock.
       const inside = $('inside'); inside.replaceChildren();
-      items.slice(0, 6).forEach((it, idx) => {
-        const sk = el('div', 'sack' + (it.ok ? '' : ' no'));
+      ITEMS.forEach((it, idx) => {
+        const sk = el('div', 'sack');
         sk.style.setProperty('--i', idx);
-        sk.append(el('span', 'e', it.icon), el('span', 'n', label(it)));
+        sk.append(el('span', 'e', it.icon), el('span', 'n', lang === 'ta' ? it.ta : it.key));
         inside.append(sk);
       });
 
-      const grid = $('stock'); grid.replaceChildren();
-      [...items].sort((a, b) => b.ok - a.ok).forEach(it => {
-        const tile = el('div', 'tile' + (it.ok ? '' : ' no'));
-        const tx = el('div');
-        tx.append(el('div', 't', label(it)), el('div', 's', it.ok ? t('yes') : t('no')));
-        tile.append(el('span', 'e', it.icon), tx);
-        grid.append(tile);
-      });
-      $('stockSub').textContent = open ? t('stockOf')(n, items.length) : t('stockClosed');
-
-      const d = updatedAt();
-      $('updated').textContent = `${t('updated')} ${d ? ago(d) : (data.lastUpdated || '—')}`;
       $('smsStatus').href = sms('PDS 102');
-      $('smsStock').href = sms('PDS 101');
-      setBanner();
+      $('smsStock').href = $('smsStockBig').href = sms('PDS 101');
 
       const st = $('store');
       if (animate) { st.classList.remove('go'); void st.offsetWidth; setTimeout(() => st.classList.add('go'), 350); }
@@ -784,25 +713,17 @@
     const sms = body => `sms:${SMS_NUMBER}${/iPad|iPhone|iPod/.test(navigator.userAgent) ? '&' : '?'}body=${encodeURIComponent(body)}`;
 
     // ---------- Events ----------
-    $('nearBtn').addEventListener('click', locate);
     $('q').addEventListener('input', renderSuggest);
     $('q').addEventListener('keydown', e => {
       if (e.key !== 'Enter') return;
-      const s = data.shops.find(x => norm(x.id) === norm($('q').value));
-      if (s) choose(s);
+      const code = norm($('q').value);
+      if (index && /^\d{2}[A-Z]/.test(code)) findByCode(code).then(s => { if (s && norm($('q').value) === code) choose(s); }).catch(() => {});
     });
     $('changeBtn').addEventListener('click', () => { if (current) pick = { district: current.district || '', taluk: current.taluk || '', area: '' }; showFinder(); window.scrollTo({ top: 0 }); });
-    $('refreshBtn').addEventListener('click', async () => {
-      const b = $('refreshBtn'); b.classList.add('busy'); b.disabled = true;
-      await load();
-      const s = current && data.shops.find(x => x.id === current.id);
-      if (s) showShop(s, s.isOpen !== current.isOpen);
-      b.classList.remove('busy'); b.disabled = false; toast(t('refreshed'));
-    });
     $('shareBtn').addEventListener('click', async () => {
       if (!current) return;
-      const url = location.origin + location.pathname + '?shop=' + encodeURIComponent(current.id);
-      const text = t('shareText')(current, !!current.isOpen && hoursState(current).phase === 'open');
+      const url = location.origin + location.pathname + '?shop=' + encodeURIComponent(current.id) + '&d=' + byName(current.district).slug;
+      const text = t('shareText')(current);
       try {
         if (navigator.share) await navigator.share({ title: 'Namma Ration Kadai', text, url });
         else { await navigator.clipboard.writeText(text + ' ' + url); toast(t('copied')); }
@@ -812,26 +733,28 @@
       lang = b.dataset.lang; store.set(K_LANG, lang); applyLang();
       if (current) showShop(current, false); else showFinder();
     }));
-    document.addEventListener('visibilitychange', async () => {
-      if (document.visibilityState !== 'visible' || !current) return;
-      await load();
-      const s = data.shops.find(x => x.id === current.id);
-      if (s) showShop(s, s.isOpen !== current.isOpen);
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && current) showShop(current, false);
     });
 
     setInterval(() => { if (current && !document.hidden) showShop(current, false); }, 60000);
 
     // ---------- Boot ----------
-    (async () => {
+    async function boot() {
       applyLang();
-      await load();
-      applyLang();
-      const fromUrl = new URLSearchParams(location.search).get('shop');
-      const id = fromUrl || store.get(K_SHOP);
-      const s = id && data.shops.find(x => norm(x.id) === norm(id));
-      if (s) { if (!store.get(K_SHOP)) store.set(K_SHOP, s.id); showShop(s); }
+      const q = new URLSearchParams(location.search);
+      const shared = q.get('shop'), saved = store.get(K_SHOP);
+      const id = shared || saved;
+      let s = null;
+      try {
+        await loadIndex();
+        if (id) s = await findByCode(id, bySlug(shared ? q.get('d') : store.get(K_DIST)));
+      } catch (_) {}
+      msg('pickMsg', '');
+      if (s) { if (!saved || saved === s.id) remember(s); showShop(s); }
       else showFinder();
-    })();
+    }
+    boot();
 
     if ('serviceWorker' in navigator && location.protocol === 'https:' && !/claude\.ai|claudeusercontent/.test(location.hostname)) {
       navigator.serviceWorker.register('./sw.js').catch(() => {});
