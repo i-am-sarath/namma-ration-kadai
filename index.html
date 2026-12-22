@@ -159,6 +159,8 @@
     .sec p.sub { margin: 0 0 14px; color: var(--muted); font-size: .92rem; }
     .stockcard { padding: 18px; border-radius: 20px; background: var(--card); border: 1px solid var(--line); }
     .stockcard h2 { margin-bottom: 6px; }
+    .steps { margin: 10px 0 0; padding-left: 20px; font-size: .9rem; line-height: 1.5; }
+    .steps li { margin-bottom: 4px; }
     .stockcard .big { margin-top: 14px; text-decoration: none; }
     .srcline { font-size: .8rem; color: var(--muted); margin: 12px 2px 0; }
 
@@ -333,6 +335,20 @@
       <p class="srcline" data-t="listNote">Shop list: Govt. of Tamil Nadu open data (2017). Some shops may have changed.</p>
 
       <div class="sec stockcard">
+        <h2 data-t="offTitle">Check live status on the official site</h2>
+        <p class="sub" data-t="offSub">The government's TNPDS site shows each shop as ONLINE (open, billing) or Offline (closed).</p>
+        <ol class="steps">
+          <li data-t="offStep1">Open tnpds.gov.in and tap “பொது விநியோக திட்ட அறிக்கைகள்” (PDS Reports).</li>
+          <li><span data-t="offStep2">Choose your district and area:</span> <b id="offPlace">—</b></li>
+          <li><span data-t="offStep3">Find your shop code</span> <b id="offCode">—</b>. <span data-t="offStep3b">Green ONLINE means it's open now.</span></li>
+        </ol>
+        <a class="big" href="https://www.tnpds.gov.in/" target="_blank" rel="noopener">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7"/><path d="M10 14L21 3"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg>
+          <span data-t="offBtn">Open official status page</span>
+        </a>
+      </div>
+
+      <div class="sec stockcard">
         <h2 data-t="stockTitle">Stock details aren't published yet</h2>
         <p class="sub" data-t="stockSub">Send one SMS to ask what your shop has.</p>
         <a id="smsStockBig" class="big" href="#">
@@ -403,7 +419,7 @@
       en: {
         kickerWelcome: 'Ration shop finder', welcome: 'Is my ration shop open?',
         ledeWelcome: 'Find your shop once. After that, it opens straight to its usual hours and a quick stock check by SMS.',
-        usual: 'Usually open now', usualLede: 'Live status not available. Check by SMS before you go.',
+        usual: 'Usually open now', usualLede: 'Check today\'s live status on the official site below before you go.',
         afterHours: 'Closed · after hours', lunch: 'Closed · lunch break',
         afterLede: n => `Outside official shop hours. Usually opens ${n}.`, lunchLede: n => `Usually back at ${n}.`,
         today: 'today', tomorrow: 'tomorrow',
@@ -430,6 +446,9 @@
         shutterClosed: 'Shutter down', shutterSub: 'Outside official shop hours', askBoard: 'Stock not known. Ask by SMS.',
         stockTitle: "Stock details aren't published yet", stockSub: 'Send one SMS to ask what your shop has.', stockBtn: 'Check stock by SMS (PDS 101)',
         listNote: 'Shop list: Govt. of Tamil Nadu open data (2017). Some shops may have changed.', credit: 'Shop list:',
+        offTitle: 'Check live status on the official site', offSub: "The government's TNPDS site shows each shop as ONLINE (open, billing) or Offline (closed).",
+        offStep1: 'Open tnpds.gov.in and tap “பொது விநியோக திட்ட அறிக்கைகள்” (PDS Reports).', offStep2: 'Choose your district and area:',
+        offStep3: 'Find your shop code', offStep3b: "Green ONLINE means it's open now.", offBtn: 'Open official status page',
         smsStatus: 'SMS open?', smsStock: 'SMS stock', share: 'Share', change: 'Change shop', copied: 'Link copied',
         smsNote: 'SMS works only from the mobile number linked to your family card.', portal: 'Official TNPDS site ↗',
         errLoad: "Couldn't load the shop list. Check your connection and try again.", retry: 'Try again',
@@ -439,7 +458,7 @@
       ta: {
         kickerWelcome: 'ரேஷன் கடை தேடல்', welcome: 'என் ரேஷன் கடை திறந்திருக்கா?',
         ledeWelcome: 'ஒரு முறை உங்கள் கடையைத் தேர்ந்தெடுங்கள். பிறகு அதன் வழக்கமான நேரமும் SMS இருப்புச் சரிபார்ப்பும் உடனே திறக்கும்.',
-        usual: 'வழக்கமாக இப்போது திறந்திருக்கும்', usualLede: 'நேரடி நிலை கிடைக்கவில்லை. செல்லும் முன் SMS மூலம் சரிபார்க்கவும்.',
+        usual: 'வழக்கமாக இப்போது திறந்திருக்கும்', usualLede: 'செல்லும் முன் கீழே அதிகாரப்பூர்வ தளத்தில் இன்றைய நிலையைப் பாருங்கள்.',
         afterHours: 'மூடியுள்ளது · நேரம் முடிந்தது', lunch: 'மூடியுள்ளது · மதிய இடைவேளை',
         afterLede: n => `இது அதிகாரப்பூர்வ கடை நேரம் அல்ல. வழக்கமாக ${n} திறக்கும்.`, lunchLede: n => `வழக்கமாக ${n} மீண்டும் திறக்கும்.`,
         today: 'இன்று', tomorrow: 'நாளை',
@@ -466,6 +485,9 @@
         shutterClosed: 'ஷட்டர் மூடியுள்ளது', shutterSub: 'அதிகாரப்பூர்வ கடை நேரம் இல்லை', askBoard: 'இருப்பு தெரியவில்லை. SMS மூலம் கேளுங்கள்.',
         stockTitle: 'இருப்பு விவரங்கள் இன்னும் வெளியிடப்படவில்லை', stockSub: 'உங்கள் கடையில் என்ன உள்ளது என்று ஒரு SMS அனுப்பிக் கேளுங்கள்.', stockBtn: 'SMS மூலம் இருப்பு அறிய (PDS 101)',
         listNote: 'கடைப் பட்டியல்: தமிழ்நாடு அரசின் திறந்த தரவு (2017). சில கடைகள் மாறியிருக்கலாம்.', credit: 'கடைப் பட்டியல்:',
+        offTitle: 'அதிகாரப்பூர்வ தளத்தில் நேரடி நிலையைப் பாருங்கள்', offSub: 'அரசின் TNPDS தளம் ஒவ்வொரு கடையையும் ONLINE (திறந்துள்ளது) அல்லது Offline (மூடியுள்ளது) என்று காட்டும்.',
+        offStep1: 'tnpds.gov.in திறந்து “பொது விநியோக திட்ட அறிக்கைகள்” என்பதைத் தொடவும்.', offStep2: 'உங்கள் மாவட்டம், பகுதியைத் தேர்ந்தெடுக்கவும்:',
+        offStep3: 'உங்கள் கடை குறியீட்டைத் தேடவும்', offStep3b: 'பச்சை ONLINE என்றால் இப்போது திறந்துள்ளது.', offBtn: 'அதிகாரப்பூர்வ நிலைப் பக்கத்தைத் திற',
         smsStatus: 'SMS நிலை', smsStock: 'SMS இருப்பு', share: 'பகிர்', change: 'கடை மாற்று', copied: 'இணைப்பு நகலெடுக்கப்பட்டது',
         smsNote: 'குடும்ப அட்டையுடன் இணைந்த மொபைல் எண்ணிலிருந்து மட்டுமே SMS வேலை செய்யும்.', portal: 'அதிகாரப்பூர்வ TNPDS தளம் ↗',
         errLoad: 'கடைப் பட்டியலை ஏற்ற முடியவில்லை. இணைப்பைச் சரிபார்த்து மீண்டும் முயலவும்.', retry: 'மீண்டும் முயல்க',
@@ -785,6 +807,8 @@
         inside.append(sk);
       });
 
+      $('offPlace').textContent = [dName(s.district), talukName(s.taluk), s.area].filter(Boolean).filter((v, i, a) => a.indexOf(v) === i).join(' › ');
+      $('offCode').textContent = s.id;
       $('smsStatus').href = sms('PDS 102');
       $('smsStock').href = $('smsStockBig').href = sms('PDS 101');
 
