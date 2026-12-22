@@ -1,0 +1,115 @@
+{
+  "demo": true,
+  "lastUpdated": "2026-12-21T19:30:00+05:30",
+  "source": "sample",
+  "shops": [
+    {
+      "id": "01PM001",
+      "district": "Tiruvallur",
+      "taluk": "Poonamallee",
+      "name": "Chembarambakkam FPS - 1",
+      "area": "Chembarambakkam",
+      "lat": 13.0296,
+      "lng": 80.0594,
+      "isOpen": true,
+      "items": {
+        "Rice": true,
+        "Sugar": true,
+        "Toor Dal": false,
+        "Palmolein Oil": true,
+        "Wheat": false,
+        "Kerosene": false
+      }
+    },
+    {
+      "id": "01PM002",
+      "district": "Tiruvallur",
+      "taluk": "Poonamallee",
+      "name": "Poonamallee Town FPS - 4",
+      "area": "Poonamallee",
+      "lat": 13.0473,
+      "lng": 80.0945,
+      "isOpen": false,
+      "items": {
+        "Rice": true,
+        "Sugar": false,
+        "Toor Dal": false,
+        "Palmolein Oil": false,
+        "Wheat": false,
+        "Kerosene": false
+      }
+    },
+    {
+      "id": "01PM003",
+      "district": "Tiruvallur",
+      "taluk": "Poonamallee",
+      "name": "Kumananchavadi FPS - 2",
+      "area": "Kumananchavadi",
+      "lat": 13.0437,
+      "lng": 80.1104,
+      "isOpen": true,
+      "items": {
+        "Rice": true,
+        "Sugar": true,
+        "Toor Dal": true,
+        "Palmolein Oil": true,
+        "Wheat": true,
+        "Kerosene": false
+      }
+    },
+    {
+      "id": "01PM004",
+      "district": "Tiruvallur",
+      "taluk": "Poonamallee",
+      "name": "Thirumazhisai FPS - 1",
+      "area": "Thirumazhisai",
+      "lat": 13.0526,
+      "lng": 80.0606,
+      "isOpen": true,
+      "items": {
+        "Rice": true,
+        "Sugar": false,
+        "Toor Dal": true,
+        "Palmolein Oil": true,
+        "Wheat": false,
+        "Kerosene": false
+      }
+    },
+    {
+      "id": "01PM005",
+      "district": "Tiruvallur",
+      "taluk": "Poonamallee",
+      "name": "Nazarathpet FPS - 3",
+      "area": "Nazarathpet",
+      "lat": 13.0368,
+      "lng": 80.0802,
+      "isOpen": false,
+      "items": {
+        "Rice": true,
+        "Sugar": true,
+        "Toor Dal": false,
+        "Palmolein Oil": false,
+        "Wheat": false,
+        "Kerosene": false
+      }
+    },
+    {
+      "id": "01PM006",
+      "district": "Tiruvallur",
+      "taluk": "Poonamallee",
+      "name": "Mangadu FPS - 2",
+      "area": "Mangadu",
+      "lat": 13.0236,
+      "lng": 80.1097,
+      "isOpen": true,
+      "items": {
+        "Rice": true,
+        "Sugar": true,
+        "Toor Dal": true,
+        "Palmolein Oil": false,
+        "Wheat": true,
+        "Kerosene": false
+      }
+    }
+  ]
+}
