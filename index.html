@@ -182,6 +182,8 @@
     .big svg { color: var(--turmeric); }
     .big:disabled { opacity: .6; }
     .hint { font-size: .8rem; color: var(--muted); margin: 8px 2px 0; }
+    .or { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: .85rem; margin: 16px 0; }
+    .or::before, .or::after { content: ""; flex: 1; height: 1px; background: var(--line); }
     .searchbox { position: relative; }
     .searchbox svg { position: absolute; left: 15px; top: 50%; margin-top: -11px; color: var(--muted); }
     .searchbox input { width: 100%; padding: 15px 16px 15px 46px; border-radius: 16px; border: 2px solid var(--line); background: var(--paper); font-size: 1.02rem; min-height: 56px; }
@@ -213,6 +215,7 @@
     .shop-row .m { flex: 1; }
     .shop-row .nm { display: block; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .shop-row .sb { display: block; font-size: .8rem; color: var(--muted); }
+    .shop-row .km { font: 700 .85rem var(--head); color: var(--green); white-space: nowrap; }
     .empty { text-align: center; color: var(--muted); font-size: .9rem; padding: 14px 6px; }
     .msg { font-size: .88rem; padding: 10px 12px; border-radius: 12px; background: var(--turmeric-soft); color: #5c4100; margin-top: 12px; }
 
@@ -266,9 +269,15 @@
   <main class="wrap">
     <!-- ===== Finder (first visit) ===== -->
     <section id="finder" class="finder hidden" aria-label="Find your shop">
-      <!-- TODO: bring back "Find shops near me" once we have shop coordinates.
-           The 2017 open data has none, and there is no free reverse-geocoder to pick the district.
-           The old code is in git history (commit a824063). -->
+      <!-- Village positions, not shop doors. See scripts/build_places.py. -->
+      <button id="nearBtn" class="big" type="button">
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+        <span id="nearLabel" data-t="near">Find shops near me</span>
+      </button>
+      <div id="nearMsg" class="msg hidden" role="status"></div>
+      <ul id="nearList" class="list hidden" aria-label="Nearby shops"></ul>
+      <p id="nearNote" class="hint hidden"></p>
+      <div class="or" data-t="or">or pick your place</div>
       <div class="searchbox">
         <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
         <input id="q" type="search" autocomplete="off" enterkeyhint="search" data-tp="qPh" placeholder="District, taluk or shop code" aria-label="Search" />
@@ -346,6 +355,7 @@
     <footer>
       <p data-t="disclaimer">Namma Ration Kadai is a free, independent community tool. It is not affiliated with the Tamil Nadu Civil Supplies Department.</p>
       <p><span data-t="credit">Shop list:</span> Civil Supplies and Consumer Protection Commissionerate, Tamil Nadu, 2017, <a href="https://tn.data.gov.in/resource/pds-fair-price-shops-tamil-nadu" target="_blank" rel="noopener">PDS Fair Price Shops in Tamil Nadu</a>, Open Government Data Platform India, 06/12/2017. Published under <a href="https://tn.data.gov.in/Godl" target="_blank" rel="noopener">Government Open Data License - India</a>.</p>
+      <p><span data-t="creditPlaces">Village locations:</span> <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</p>
     </footer>
   </main>
 
@@ -406,6 +416,14 @@
         shopsN: n => n === 1 ? '1 shop' : `${n.toLocaleString('en-IN')} shops`, soon: 'Not in the list',
         soonMsg: d => `The 2017 list has no shops for ${d}.`,
         movedTo: d => `Listed under ${d}`, movedMsg: (n, o) => `${n} was part of ${o} when this list was made in 2017. Look for your taluk here.`,
+        near: 'Find shops near me', locating: 'Finding your location…', or: 'or pick your place', about: d => `about ${d} km`,
+        nearNote: 'Distances are to the village or area, not the shop door.',
+        nearMissing: l => `Shops we couldn't place on the map aren't shown here (${l}). Pick your place below to find them.`,
+        nearPlace: n => `${n.toLocaleString('en-IN')} shops. Tap to choose.`,
+        nearNone: "We couldn't place any shops near you. Pick your district below.",
+        geoDenied: 'Location is off. Allow it for this site, or pick your district below.',
+        geoFail: "Couldn't get your location. Try again, or pick your district below.",
+        creditPlaces: 'Village locations:',
         kDistrict: 'District', kTaluk: 'Taluk', kArea: 'Area', allAreas: 'All shops in this taluk', notListed: 'Taluk not listed',
         loading: 'Loading shops…', noResults: 'No shops match.', codeNotFound: "That shop code isn't in the 2017 list.",
         fps: 'FAIR PRICE SHOP · நியாய விலைக் கடை',
@@ -434,6 +452,14 @@
         shopsN: n => `${n.toLocaleString('en-IN')} கடைகள்`, soon: 'பட்டியலில் இல்லை',
         soonMsg: d => `2017 பட்டியலில் ${d} கடைகள் இல்லை.`,
         movedTo: d => `${d} பட்டியலில் உள்ளது`, movedMsg: (n, o) => `2017 இல் இந்தப் பட்டியல் தயாரானபோது ${n}, ${o} மாவட்டத்தில் இருந்தது. உங்கள் வட்டத்தை இங்கே தேடுங்கள்.`,
+        near: 'அருகிலுள்ள கடைகள்', locating: 'உங்கள் இருப்பிடம் தேடப்படுகிறது…', or: 'அல்லது உங்கள் ஊரைத் தேர்ந்தெடுங்கள்', about: d => `சுமார் ${d} கி.மீ`,
+        nearNote: 'தூரம் ஊர் அல்லது பகுதி வரை மட்டுமே, கடை வாசல் வரை அல்ல.',
+        nearMissing: l => `இடம் கண்டறிய முடியாத கடைகள் இங்கே இல்லை (${l}). அவற்றைக் காண கீழே உங்கள் ஊரைத் தேர்ந்தெடுங்கள்.`,
+        nearPlace: n => `${n.toLocaleString('en-IN')} கடைகள். தேர்ந்தெடுக்கத் தொடவும்.`,
+        nearNone: 'உங்கள் அருகில் கடைகளைக் கண்டறிய முடியவில்லை. கீழே உங்கள் மாவட்டத்தைத் தேர்ந்தெடுங்கள்.',
+        geoDenied: 'இருப்பிட அனுமதி இல்லை. இந்தத் தளத்துக்கு அனுமதி கொடுங்கள், அல்லது கீழே மாவட்டத்தைத் தேர்ந்தெடுங்கள்.',
+        geoFail: 'இருப்பிடம் கிடைக்கவில்லை. மீண்டும் முயலுங்கள், அல்லது கீழே மாவட்டத்தைத் தேர்ந்தெடுங்கள்.',
+        creditPlaces: 'ஊர்களின் இருப்பிடம்:',
         kDistrict: 'மாவட்டம்', kTaluk: 'வட்டம்', kArea: 'பகுதி', allAreas: 'இந்த வட்டத்தின் எல்லா கடைகளும்', notListed: 'வட்டம் குறிப்பிடப்படவில்லை',
         loading: 'கடைகள் ஏற்றப்படுகின்றன…', noResults: 'கடை எதுவும் இல்லை.', codeNotFound: 'இந்தக் குறியீடு 2017 பட்டியலில் இல்லை.',
         fps: 'நியாய விலைக் கடை · FAIR PRICE SHOP',
@@ -517,13 +543,14 @@
     }
 
     // ---------- Shop rows ----------
-    function shopRow(s) {
+    function shopRow(s, dist) {
       const li = el('li');
       const b = el('button', 'shop-row');
       b.type = 'button';
       const m = el('span', 'm');
       m.append(el('span', 'nm', s.name), el('span', 'sb', [s.id, s.area || talukName(s.taluk)].filter(Boolean).join(' · ')));
       b.append(m);
+      if (dist != null) b.append(el('span', 'km', t('about')(dist < 10 ? Math.max(0.5, Math.round(dist * 2) / 2) : Math.round(dist))));
       b.onclick = () => choose(s);
       li.append(b);
       return li;
@@ -546,7 +573,7 @@
       $('mini').classList.remove('hidden');
       $('shopView').classList.add('hidden');
       $('finder').classList.remove('hidden');
-      renderPick();
+      renderPick(); renderNear();
     }
     let pick = { district: '', taluk: '', area: '' };
     const dName = d => lang === 'ta' && DIST_TA[d] ? DIST_TA[d] : d;
@@ -628,7 +655,62 @@
         return;
       }
       $('stepTitle').textContent = t('stepShop');
-      list.append(...inT.filter(s => !ar || ar === '*' || s.area === ar).map(shopRow));
+      list.append(...inT.filter(s => !ar || ar === '*' || s.area === ar).map(s => shopRow(s)));
+    }
+
+    // ---------- Near me ----------
+    // The position stays in this page: it only decides which files to load and how to sort.
+    const NEAR_MAX_KM = 25, NEAR_SHOW = 12, NEAR_GROUP = 3; // a place with more shops than this gets one row
+    let near = null;   // { rows: [{ s, d } or { place, n, d }], missing: [[district, count]] }
+    function km(la1, lo1, la2, lo2) {
+      const r = x => x * Math.PI / 180;
+      const h = Math.sin(r(la2 - la1) / 2) ** 2 + Math.cos(r(la1)) * Math.cos(r(la2)) * Math.sin(r(lo2 - lo1) / 2) ** 2;
+      return 12742 * Math.asin(Math.sqrt(h));
+    }
+    async function findNear(la, lo) {
+      const boxes = (await getJson('./data/near.json')).districts;
+      const clamp = (v, a, b) => Math.min(Math.max(v, a), b);
+      const close = boxes.filter(({ box: [s, w, n, e] }) => km(la, lo, clamp(la, s, n), clamp(lo, w, e)) <= NEAR_MAX_KM);
+      const spots = (await Promise.all(close.map(async x =>
+        (await getJson(`./data/g/${x.slug}.json`)).map(([taluk, area, a, b]) => ({ x, taluk, area, d: km(la, lo, a, b) })))))
+        .flat().filter(p => p.d <= NEAR_MAX_KM).sort((a, b) => a.d - b.d).slice(0, NEAR_SHOW);
+      const rows = [];
+      for (const p of spots) {
+        if (rows.length >= NEAR_SHOW) break;
+        const shops = await loadDistrict(bySlug(p.x.slug));
+        const here = shops.filter(s => s.taluk === p.taluk && s.area === p.area);
+        // In towns the list files hundreds of shops under one name, so we can't say which is closest.
+        if (here.length > NEAR_GROUP) rows.push({ place: here[0], n: here.length, d: p.d });
+        else rows.push(...here.map(s => ({ s, d: p.d })));
+      }
+      const used = [...new Set(spots.map(p => p.x))].filter(x => x.shops > x.placed);
+      return { rows: rows.slice(0, NEAR_SHOW), missing: used.map(x => [bySlug(x.slug).name, x.shops - x.placed]) };
+    }
+    function placeRow({ place: s, n, d }) {
+      const li = shopRow(s, d), b = li.firstChild;
+      b.querySelector('.nm').textContent = s.area;
+      b.querySelector('.sb').textContent = `${talukName(s.taluk)} · ${t('nearPlace')(n)}`;
+      b.onclick = () => setPick({ district: s.district, taluk: s.taluk, area: s.area });
+      return li;
+    }
+    function renderNear() {
+      const has = !!(near && near.rows.length);
+      $('nearList').classList.toggle('hidden', !has);
+      $('nearList').replaceChildren(...(has ? near.rows.map(x => x.s ? shopRow(x.s, x.d) : placeRow(x)) : []));
+      $('nearNote').classList.toggle('hidden', !has);
+      if (has) $('nearNote').textContent = t('nearNote') + (near.missing.length ? ' ' + t('nearMissing')(near.missing.map(([d, n]) => `${dName(d)}: ${n.toLocaleString('en-IN')}`).join(', ')) : '');
+    }
+    function locate() {
+      const btn = $('nearBtn');
+      const done = m => { btn.disabled = false; $('nearLabel').textContent = t('near'); msg('nearMsg', m); renderNear(); };
+      if (!index) return done(t('errLoad'));
+      if (!('geolocation' in navigator)) return done(t('geoFail'));
+      btn.disabled = true; $('nearLabel').textContent = t('locating'); msg('nearMsg', '');
+      navigator.geolocation.getCurrentPosition(async p => {
+        try { near = await findNear(p.coords.latitude, p.coords.longitude); done(near.rows.length ? '' : t('nearNone')); }
+        catch (_) { near = null; done(t('errLoad')); }
+      }, e => { near = null; done(e.code === 1 ? t('geoDenied') : t('geoFail')); },
+      { enableHighAccuracy: false, timeout: 15000, maximumAge: 300000 });
     }
 
     let searchRun = 0;
@@ -713,6 +795,7 @@
     const sms = body => `sms:${SMS_NUMBER}${/iPad|iPhone|iPod/.test(navigator.userAgent) ? '&' : '?'}body=${encodeURIComponent(body)}`;
 
     // ---------- Events ----------
+    $('nearBtn').addEventListener('click', locate);
     $('q').addEventListener('input', renderSuggest);
     $('q').addEventListener('keydown', e => {
       if (e.key !== 'Enter') return;

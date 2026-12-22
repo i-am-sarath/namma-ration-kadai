@@ -30,7 +30,7 @@ To rebuild: download the CSV in a browser (the portal asks for a CAPTCHA), save 
 
 - The list is from 2017. Districts created later (Chengalpattu, Kallakurichi, Mayiladuthurai, Ranipet, Tenkasi, Tirupathur) point to the district they were part of.
 - There is no live open/closed status or stock. The app shows official hours only, and never says "open now".
-- There are no coordinates, so "Find shops near me" is switched off.
+- There are no coordinates. "Find shops near me" uses village positions matched from [GeoNames](https://www.geonames.org/) (CC BY 4.0, credited in the footer) by `scripts/build_places.py`, so distances are approximate. Shops whose village couldn't be placed are only in the picker.
 
 ## Still to confirm
 
